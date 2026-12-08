@@ -1,0 +1,28 @@
+[package]
+name = "indrava"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Rust client for the Indrava social media scheduler API"
+license = "MIT"
+repository = "https://github.com/IndravaPosting/indrava-rust"
+homepage = "https://indrava.forumulate.com"
+documentation = "https://docs.rs/indrava"
+readme = "README.md"
+keywords = ["indrava", "social-media", "scheduler", "api", "sdk"]
+categories = ["api-bindings", "web-programming::http-client"]
+exclude = ["scripts/", ".github/", "openapi.json"]
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "multipart"] }
+serde = "1"
+serde_json = "1"
+tokio = { version = "1", default-features = false, features = ["time"] }
+
+[dev-dependencies]
+serde_json = "1"
+mockito = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+
+[[example]]
+name = "schedule_post"

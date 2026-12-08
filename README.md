@@ -1,0 +1,68 @@
+# indrava-rust
+
+[![CI](https://github.com/IndravaPosting/indrava-rust/actions/workflows/ci.yml/badge.svg)](https://github.com/IndravaPosting/indrava-rust/actions/workflows/ci.yml)
+[![crates.io](https://img.shields.io/crates/v/indrava.svg)](https://crates.io/crates/indrava)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+The Rust client for [Indrava](https://indrava.net), the social media scheduler. It covers every operation of the
+public API (270 of them, generated from [`openapi.json`](openapi.json)); async, on `reqwest` and `serde_json`.
+
+## Install
+
+```sh
+cargo add indrava
+```
+
+## Quickstart
+
+Make an API key under **Developers** in the app, then:
+
+```rust
+use serde_json::json;
+
+#[tokio::main]
+async fn main() -> indrava::Result<()> {
+    let client = indrava::Client::new()?; // reads INDRAVA_API_KEY
+
+    let channels = client.channels().list(()).await?;
+    println!("{channels}");
+
+    let post = client.posts().save(json!({
+        "action": "schedule",
+        "scheduledAt": "2027-01-05T09:00:00Z",
+        "parts": [{ "text": "Hello from Rust" }],
+        "targets": [{ "channelId": "ch_..." }],
+    })).await?;
+    println!("{}", post["id"]);
+    Ok(())
+}
+```
+
+More in [`examples/`](examples): list channels, schedule a post with an uploaded image, page through posts.
+
+## How it works
+
+- `client.group().method(input)` for every operation; `client.call("posts.get", json!({ "id": "..." }))` by id.
+  The input is one flat value (anything `Serialize` that makes a JSON object, or `()`): path parameters, query
+  parameters and body fields together. Answers are `serde_json::Value`.
+- Auth: a bearer token, an organization API key or an OAuth token. `Client::builder().api_key("...")`, or set `INDRAVA_API_KEY`.
+  Scheduling and publishing need the `posts:publish` scope; without it a key saves drafts.
+- Base URL: `.base_url(...)` or `INDRAVA_BASE_URL`; the default is `https://api.indrava.net`.
+- Errors: `indrava::Error::Api { status, body, retry_after }` with `.status()`, `.code()`, `.data()`; other variants for transport, input and decoding failures.
+- Retries: a 429 is retried up to `max_retries` (default 2) after the `Retry-After` wait. An idempotency key goes in `CallOptions`.
+- Paging: `client.pages("posts.list", json!({ "limit": 100 }))?` then `pager.next().await?` per item, following `cursor`.
+- Uploads: `client.upload(bytes, "photo.png", "image/png", None)` returns the media item; use its `id` in `mediaIds`.
+- Your own `reqwest::Client` (proxy, TLS, pool): `.http_client(...)`.
+
+## Development
+
+```sh
+cargo test
+python3 scripts/generate.py   # regenerate src/api.rs and src/operations.rs after changing openapi.json
+```
+
+## Links
+
+- Docs: <https://indrava.forumulate.com>
+- Other SDKs and tools: <https://github.com/IndravaPosting>
+- Security: see [SECURITY.md](SECURITY.md)
