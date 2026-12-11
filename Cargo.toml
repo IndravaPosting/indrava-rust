@@ -1,8 +1,8 @@
 [package]
 name = "indrava"
-version = "0.2.1"
+version = "0.2.2"
 edition = "2021"
-rust-version = "1.75"
+rust-version = "1.88"
 description = "Rust client for the Indrava social media scheduler API"
 license = "MIT"
 repository = "https://github.com/IndravaPosting/indrava-rust"
@@ -14,8 +14,11 @@ categories = ["api-bindings", "web-programming::http-client"]
 exclude = ["scripts/", ".github/", "openapi.json"]
 
 [dependencies]
+base64 = "0.23.1"
+hmac = "0.13.0"
+sha2 = "0.11.3"
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "multipart"] }
-serde = "1"
+serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokio = { version = "1", default-features = false, features = ["time"] }
 

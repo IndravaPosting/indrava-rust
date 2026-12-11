@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 (2026-12-11)
+
+- Typed webhook events: `WebhookEvent`, tagged by `type`, with one `<Type>Data` struct per event.
+- `verify_webhook` / `verify_webhook_at`: check a Standard Webhooks signature and parse the event.
+- Minimum Rust is now 1.88 (the `sha2` crate's).
+
 ## 0.2.1
 
 - `GET /links/domains/{host}/setup`: the setup snippets for a short-link domain (proxy or redirect).

@@ -60,6 +60,19 @@ More in [`examples/`](examples): list channels, schedule a post with an uploaded
 - A 403 `INSUFFICIENT_SCOPE` names the missing scope in `error.data()["required"]`.
 - Your own `reqwest::Client` (proxy, TLS, pool): `.http_client(...)`.
 
+## Webhooks
+
+```rust
+// body: the raw request body bytes; headers: the request's HeaderMap (http 1.x)
+match indrava::verify_webhook(&body, &headers, &secret)? {
+    indrava::WebhookEvent::PostPublished(e) => println!("published {}", e.data.post_id),
+    _ => {}
+}
+```
+
+It checks the Standard Webhooks signature and its age (5 minutes; `verify_webhook_at` takes your own
+tolerance and clock), then parses the event: one variant per type, each with typed `data`.
+
 ## Development
 
 ```sh

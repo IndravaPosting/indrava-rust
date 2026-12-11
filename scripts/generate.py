@@ -66,3 +66,58 @@ for g, items in groups.items():
     out = out.rstrip("\n") + "\n}\n\n"
 (ROOT / "src/api.rs").write_text(out.rstrip("\n") + "\n")
 print(f"{len(ops)} operations, {len(groups)} groups")
+
+# Webhook events: one struct per event's data and the `WebhookEvent` enum, tagged by `type`.
+schemas = spec["components"]["schemas"]
+structs = []
+
+
+def pascal(s):
+    return "".join(w[:1].upper() + w[1:] for w in re.split(r"[^A-Za-z0-9]+", s) if w)
+
+
+def rust_type(name, s):
+    t = s.get("type")
+    nullable = isinstance(t, list) and "null" in t
+    if isinstance(t, list):
+        t = next((x for x in t if x != "null"), None)
+    if t == "array":
+        return f"Vec<{rust_type(name + 'Item', s.get('items', {}))}>"
+    base = {"string": "String", "integer": "i64", "number": "f64", "boolean": "bool"}.get(t)
+    if t == "object" and s.get("properties"):
+        base = struct(name, s)
+    elif base is None:
+        return "Value"
+    return f"Option<{base}>" if nullable else base
+
+
+def struct(name, s, comment=""):
+    req = set(s.get("required", []))
+    body = ""
+    for k in sorted(s["properties"]):
+        t = rust_type(name + pascal(k), s["properties"][k])
+        if k not in req and not t.startswith("Option<"):
+            t = f"Option<{t}>"
+        attrs = f"#[serde(rename = {rs(k)}{', default' if t.startswith('Option<') else ''})]"
+        body += f"    {attrs}\n    pub {ident(k)}: {t},\n"
+    structs.append(f"{comment}#[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]\npub struct {name} {{\n{body}}}\n")
+    return name
+
+
+variants = ""
+for ev in sorted(spec.get("webhooks", {})):
+    p = spec["webhooks"][ev]["post"]["requestBody"]["content"]["application/json"]["schema"]["$ref"].split("/")[-1].removesuffix("Event")
+    desc = doc(schemas[p + "Event"].get("description", ""))
+    struct(p + "Data", schemas[p + "Data"], f"/// The data of `{ev}`: {desc}\n")
+    variants += f"    /// `{ev}`: {desc}\n    #[serde(rename = {rs(ev)})]\n    {p}(Envelope<{p}Data>),\n"
+(ROOT / "src/events.rs").write_text(
+    head + "use serde::{Deserialize, Serialize};\nuse serde_json::Value;\n\n"
+    + "/// The fields every webhook event carries around its data.\n"
+    + "#[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]\npub struct Envelope<T> {\n"
+    + "    /// The event's id.\n    pub id: String,\n    /// When the event happened (ISO 8601).\n    pub timestamp: String,\n"
+    + "    /// The workspace the event is about.\n    pub organization_id: String,\n    pub data: T,\n}\n\n"
+    + "/// A webhook event, by its `type`.\n#[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]\n#[serde(tag = \"type\")]\npub enum WebhookEvent {\n"
+    + variants + "    /// A type this version does not know.\n    #[serde(other)]\n    Unknown,\n}\n\n"
+    + "\n".join(structs)
+)
+print(f"{len(spec.get('webhooks', {}))} webhook events")
