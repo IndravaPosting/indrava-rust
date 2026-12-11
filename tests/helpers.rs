@@ -1,4 +1,4 @@
-use indrava::{Client, UploadOptions, WaitOptions};
+use indrava::{match_channels, Client, UploadOptions, WaitOptions};
 use mockito::{Matcher, Server};
 use serde_json::json;
 use std::time::Duration;
@@ -80,4 +80,32 @@ async fn import_url_posts_the_address() {
         .await;
     client(&server).import_url("https://x.test/a.png", serde_json::Value::Null).await.unwrap();
     m.assert_async().await;
+}
+
+#[test]
+fn match_channels_by_id_set_platform_handle_or_name() {
+    let chs = json!([
+        { "id": "c1", "name": "Crossly", "provider": "instagram", "handle": "crosslycommerce" },
+        { "id": "c2", "name": "Crossly", "provider": "tiktok", "handle": null }
+    ]);
+    let sets = json!([{ "name": "Launch", "channelIds": ["c2"] }]);
+    assert_eq!(match_channels("@crosslycommerce", &chs, &sets).unwrap(), ["c1"]);
+    assert_eq!(match_channels("tiktok", &chs, &sets).unwrap(), ["c2"]);
+    assert_eq!(match_channels("launch", &chs, &sets).unwrap(), ["c2"]);
+    assert_eq!(match_channels("all", &chs, &sets).unwrap(), ["c1", "c2"]);
+    assert!(match_channels("crossly", &chs, &sets).unwrap_err().to_string().contains("matches 2"));
+    assert!(match_channels("x", &chs, &sets).unwrap_err().to_string().contains("No channel"));
+}
+
+#[tokio::test]
+async fn resolve_channels_reads_channels_and_sets() {
+    let mut server = Server::new_async().await;
+    server
+        .mock("GET", "/api/v1/channels")
+        .match_query(Matcher::UrlEncoded("status".into(), "active".into()))
+        .with_body(r#"[{"id":"c1","name":"A","provider":"x","handle":"a"}]"#)
+        .create_async()
+        .await;
+    server.mock("GET", "/api/v1/sets").with_body(r#"[{"id":"s","name":"S","channelIds":["c1"]}]"#).create_async().await;
+    assert_eq!(client(&server).resolve_channels(&["x", "S", "@a"]).await.unwrap(), ["c1"]);
 }

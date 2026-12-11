@@ -110,6 +110,11 @@ impl Client {
         ChannelSets(self)
     }
 
+    /// Operations of `channelTemplates`.
+    pub fn channel_templates(&self) -> ChannelTemplates<'_> {
+        ChannelTemplates(self)
+    }
+
     /// Operations of `channels`.
     pub fn channels(&self) -> Channels<'_> {
         Channels(self)
@@ -233,6 +238,11 @@ impl Client {
     /// Operations of `limits`.
     pub fn limits(&self) -> Limits<'_> {
         Limits(self)
+    }
+
+    /// Operations of `linkDns`.
+    pub fn link_dns(&self) -> LinkDns<'_> {
+        LinkDns(self)
     }
 
     /// Operations of `links`.
@@ -1781,6 +1791,26 @@ impl ChannelSets<'_> {
     }
 }
 
+/// Operations of `channelTemplates`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct ChannelTemplates<'a>(&'a Client);
+
+impl ChannelTemplates<'_> {
+    /// Get a channel's post template (`GET /channels/{channelId}/template`)
+    pub async fn get(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("channelTemplates.get", input).await
+    }
+
+    /// Remove a channel's post template (`DELETE /channels/{channelId}/template`)
+    pub async fn remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("channelTemplates.remove", input).await
+    }
+
+    /// Set a channel's post template (`PUT /channels/{channelId}/template`)
+    pub async fn save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("channelTemplates.save", input).await
+    }
+}
+
 /// Operations of `channels`. Each takes the flat input (path, query and body fields together); pass `()` for none.
 pub struct Channels<'a>(&'a Client);
 
@@ -2973,6 +3003,21 @@ impl Limits<'_> {
     /// What a channel's platform allows and how much is used (`GET /channels/{id}/limits`)
     pub async fn channel(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("limits.channel", input).await
+    }
+}
+
+/// Operations of `linkDns`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct LinkDns<'a>(&'a Client);
+
+impl LinkDns<'_> {
+    /// Add a domain's DNS records through a Cloudflare API token, then verify (`POST /links/domains/{host}/dns/cloudflare`)
+    pub async fn cloudflare(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("linkDns.cloudflare", input).await
+    }
+
+    /// A Domain Connect link that adds a domain's DNS records (`GET /links/domains/{host}/dns/domain-connect`)
+    pub async fn domain_connect(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("linkDns.domainConnect", input).await
     }
 }
 

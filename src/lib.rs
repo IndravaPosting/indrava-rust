@@ -27,5 +27,5 @@ pub use api::*;
 pub use client::{CallOptions, Client, ClientBuilder, Pager};
 pub use error::{Error, Result};
 pub use events::*;
-pub use helpers::{UploadOptions, WaitOptions};
+pub use helpers::{match_channels, UploadOptions, WaitOptions};
 pub use webhooks::{verify_webhook, verify_webhook_at};

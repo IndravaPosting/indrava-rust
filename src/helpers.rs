@@ -155,4 +155,61 @@ impl Client {
         })
         .await
     }
+
+    /// Channel ids for words as [`match_channels`] takes them, without duplicates.
+    pub async fn resolve_channels(&self, words: &[&str]) -> Result<Vec<String>> {
+        let channels = self.call("channels.list", json!({ "status": "active" })).await?;
+        let sets = self.call("channelSets.list", json!({})).await.unwrap_or_else(|_| json!([]));
+        let mut out: Vec<String> = Vec::new();
+        for w in words {
+            for id in match_channels(w, &channels, &sets)? {
+                if !out.contains(&id) {
+                    out.push(id);
+                }
+            }
+        }
+        Ok(out)
+    }
+}
+
+fn same(a: Option<&Value>, b: &str) -> bool {
+    let strip = |s: &str| s.strip_prefix('@').unwrap_or(s).to_lowercase();
+    a.and_then(Value::as_str).is_some_and(|a| !a.is_empty() && strip(a) == strip(b))
+}
+
+fn text<'v>(c: &'v Value, key: &str) -> &'v str {
+    c.get(key).and_then(Value::as_str).unwrap_or_default()
+}
+
+/// Channel ids for one word as the CLI's `--channel` takes it: an id, `all`, a channel set's name
+/// (all its channels), or one channel by platform (`instagram`), `@handle` or name. `channels` and
+/// `sets` are the answers of `channels.list` and `channelSets.list`. A word that matches several
+/// channels (or none) is an [`Error::Input`] listing them.
+pub fn match_channels(word: &str, channels: &Value, sets: &Value) -> Result<Vec<String>> {
+    let empty = Vec::new();
+    let all = channels.as_array().unwrap_or(&empty);
+    if word == "all" {
+        return Ok(all.iter().map(|c| text(c, "id").to_string()).collect());
+    }
+    if all.iter().any(|c| text(c, "id") == word) {
+        return Ok(vec![word.to_string()]);
+    }
+    if let Some(set) = sets.as_array().unwrap_or(&empty).iter().find(|x| same(x.get("name"), word)) {
+        return Ok(set["channelIds"].as_array().unwrap_or(&empty).iter().filter_map(|i| i.as_str().map(String::from)).collect());
+    }
+    let pick = |ok: &dyn Fn(&Value) -> bool| all.iter().filter(|c| ok(c)).collect::<Vec<_>>();
+    let found = if word.starts_with('@') {
+        pick(&|c| same(c.get("handle"), word))
+    } else {
+        let by_provider = pick(&|c| text(c, "provider") == word);
+        if by_provider.is_empty() { pick(&|c| same(c.get("name"), word) || same(c.get("handle"), word)) } else { by_provider }
+    };
+    match found.len() {
+        1 => Ok(vec![text(found[0], "id").to_string()]),
+        0 => Err(Error::Input(format!("No channel matches \"{word}\""))),
+        n => Err(Error::Input(format!(
+            "\"{word}\" matches {n} channels: {}",
+            found.iter().map(|c| format!("{} ({} {})", text(c, "id"), text(c, "provider"), text(c, "name"))).collect::<Vec<_>>().join(", ")
+        ))),
+    }
 }
