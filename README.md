@@ -60,6 +60,17 @@ More in [`examples/`](examples): list channels, schedule a post with an uploaded
 - A 403 `INSUFFICIENT_SCOPE` names the missing scope in `error.data()["required"]`.
 - Your own `reqwest::Client` (proxy, TLS, pool): `.http_client(...)`.
 
+## Channel words
+
+`client.resolve_channels(&words)` (and `match_channels` for one word) turns the words the CLI's `--channel` takes into channel ids: an id,
+`all` (every channel but partner/broadcast ones), `all+broadcast` (those too), a channel set's name,
+a platform, an `@handle` or a channel name. A word that matches several channels, or none, is an error
+listing them.
+
+It answers only ids. When the words were anything but `all` alone, add `"includeBroadcast": true` to the post you
+create, dry-run or validate with them: the API answers 400 `broadcast_not_confirmed` to a key that
+sends partner broadcast channels by id without it.
+
 ## Webhooks
 
 ```rust

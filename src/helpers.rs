@@ -157,6 +157,9 @@ impl Client {
     }
 
     /// Channel ids for words as [`match_channels`] takes them, without duplicates.
+    /// Only ids come back: when the words were anything but `all` alone, add
+    /// `"includeBroadcast": true` to the post, or the API answers 400 `broadcast_not_confirmed`
+    /// for a partner channel.
     pub async fn resolve_channels(&self, words: &[&str]) -> Result<Vec<String>> {
         let channels = self.call("channels.list", json!({ "status": "active" })).await?;
         let sets = self.call("channelSets.list", json!({})).await.unwrap_or_else(|_| json!([]));
@@ -181,7 +184,8 @@ fn text<'v>(c: &'v Value, key: &str) -> &'v str {
     c.get(key).and_then(Value::as_str).unwrap_or_default()
 }
 
-/// Channel ids for one word as the CLI's `--channel` takes it: an id, `all`, a channel set's name
+/// Channel ids for one word as the CLI's `--channel` takes it: an id, `all` (every channel but
+/// partner/broadcast ones), `all+broadcast` (those too), a channel set's name
 /// (all its channels), or one channel by platform (`instagram`), `@handle` or name. `channels` and
 /// `sets` are the answers of `channels.list` and `channelSets.list`. A word that matches several
 /// channels (or none) is an [`Error::Input`] listing them.
