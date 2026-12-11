@@ -188,7 +188,15 @@ fn text<'v>(c: &'v Value, key: &str) -> &'v str {
 pub fn match_channels(word: &str, channels: &Value, sets: &Value) -> Result<Vec<String>> {
     let empty = Vec::new();
     let all = channels.as_array().unwrap_or(&empty);
+    // a broadcast channel fans out to partners: only `all+broadcast` or its own name sends there
     if word == "all" {
+        return Ok(all
+            .iter()
+            .filter(|c| c.get("broadcast").and_then(Value::as_bool) != Some(true))
+            .map(|c| text(c, "id").to_string())
+            .collect());
+    }
+    if word == "all+broadcast" {
         return Ok(all.iter().map(|c| text(c, "id").to_string()).collect());
     }
     if all.iter().any(|c| text(c, "id") == word) {

@@ -86,13 +86,16 @@ async fn import_url_posts_the_address() {
 fn match_channels_by_id_set_platform_handle_or_name() {
     let chs = json!([
         { "id": "c1", "name": "Crossly", "provider": "instagram", "handle": "crosslycommerce" },
-        { "id": "c2", "name": "Crossly", "provider": "tiktok", "handle": null }
+        { "id": "c2", "name": "Crossly", "provider": "tiktok", "handle": null },
+        { "id": "c3", "name": "Partners", "provider": "discord-broadcast", "broadcast": true }
     ]);
     let sets = json!([{ "name": "Launch", "channelIds": ["c2"] }]);
     assert_eq!(match_channels("@crosslycommerce", &chs, &sets).unwrap(), ["c1"]);
     assert_eq!(match_channels("tiktok", &chs, &sets).unwrap(), ["c2"]);
     assert_eq!(match_channels("launch", &chs, &sets).unwrap(), ["c2"]);
     assert_eq!(match_channels("all", &chs, &sets).unwrap(), ["c1", "c2"]);
+    assert_eq!(match_channels("all+broadcast", &chs, &sets).unwrap(), ["c1", "c2", "c3"]);
+    assert_eq!(match_channels("partners", &chs, &sets).unwrap(), ["c3"]);
     assert!(match_channels("crossly", &chs, &sets).unwrap_err().to_string().contains("matches 2"));
     assert!(match_channels("x", &chs, &sets).unwrap_err().to_string().contains("No channel"));
 }
