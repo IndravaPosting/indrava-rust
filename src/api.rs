@@ -1805,6 +1805,11 @@ impl Channels<'_> {
         self.0.call("channels.fieldOptions", input).await
     }
 
+    /// List the choices of one live settings field (`GET /channels/{channelId}/options/{field}`)
+    pub async fn field_options_of(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("channels.fieldOptionsOf", input).await
+    }
+
     /// List the choices of a live settings field, the form's values in the body (`POST /channels/{channelId}/options`)
     pub async fn field_options_query(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("channels.fieldOptionsQuery", input).await
@@ -2073,6 +2078,11 @@ impl Connections<'_> {
     /// Get a hosted link that signs a channel in again (`POST /channels/{channelId}/reconnect`)
     pub async fn reconnect(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("connections.reconnect", input).await
+    }
+
+    /// Stop using the workspace's own app for a platform (`DELETE /channels/own-app/{provider}`)
+    pub async fn remove_client(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("connections.removeClient", input).await
     }
 
     /// Use the workspace's own app for a platform (`PUT /channels/own-app/{provider}`)
@@ -2983,6 +2993,11 @@ impl Links<'_> {
     /// Create a short link that is not tied to a post (`POST /links`)
     pub async fn create(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("links.create", input).await
+    }
+
+    /// How to set up a custom short-link domain (`GET /links/domains/{host}/setup`)
+    pub async fn domain_setup(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("links.domainSetup", input).await
     }
 
     /// List short links with their clicks, newest first (`GET /links`)
