@@ -1800,6 +1800,16 @@ impl ChannelTemplates<'_> {
         self.0.call("channelTemplates.get", input).await
     }
 
+    /// List every channel's post template (`GET /channels/templates`)
+    pub async fn list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("channelTemplates.list", input).await
+    }
+
+    /// Change part of a channel's post template (`PATCH /channels/{channelId}/template`)
+    pub async fn patch(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("channelTemplates.patch", input).await
+    }
+
     /// Remove a channel's post template (`DELETE /channels/{channelId}/template`)
     pub async fn remove(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("channelTemplates.remove", input).await
@@ -1808,6 +1818,11 @@ impl ChannelTemplates<'_> {
     /// Set a channel's post template (`PUT /channels/{channelId}/template`)
     pub async fn save(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("channelTemplates.save", input).await
+    }
+
+    /// Set the post template of many channels (`PUT /channels/templates`)
+    pub async fn save_many(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("channelTemplates.saveMany", input).await
     }
 }
 
@@ -3030,6 +3045,11 @@ impl Links<'_> {
         self.0.call("links.addDomain", input).await
     }
 
+    /// Apply a link preset (`POST /links/presets/{name}/apply`)
+    pub async fn apply_preset(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("links.applyPreset", input).await
+    }
+
     /// Connect a shortener account (`POST /links/shorteners`)
     pub async fn connect_shortener(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("links.connectShortener", input).await
@@ -3050,6 +3070,11 @@ impl Links<'_> {
         self.0.call("links.list", input).await
     }
 
+    /// List the link presets (`GET /links/presets`)
+    pub async fn presets(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("links.presets", input).await
+    }
+
     /// Delete a short link (`DELETE /links/{id}`)
     pub async fn remove(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("links.remove", input).await
@@ -3065,6 +3090,11 @@ impl Links<'_> {
         self.0.call("links.removeShortener", input).await
     }
 
+    /// The UTM tags one channel's links would get (`GET /links/utm/resolve`)
+    pub async fn resolve_utm(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("links.resolveUtm", input).await
+    }
+
     /// Choose the shortener one channel's links go through (`PUT /links/channels/{channelId}/shortener`)
     pub async fn set_channel_shortener(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("links.setChannelShortener", input).await
@@ -3073,6 +3103,11 @@ impl Links<'_> {
     /// Set or clear one channel's UTM template (`PUT /links/channels/{channelId}/utm`)
     pub async fn set_channel_utm(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("links.setChannelUtm", input).await
+    }
+
+    /// Set the UTM template of many channels (`PUT /links/channels/utm`)
+    pub async fn set_many_channel_utm(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("links.setManyChannelUtm", input).await
     }
 
     /// Link settings: shortening, UTM templates, shorteners and custom domains (`GET /links/settings`)
