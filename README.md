@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 The Rust client for [Indrava](https://indrava.net), the social media scheduler. It covers every operation of the
-public API (270 of them, generated from [`openapi.json`](openapi.json)); async, on `reqwest` and `serde_json`.
+public API (686 of them, generated from [`openapi.json`](openapi.json)); async, on `reqwest` and `serde_json`.
 
 ## Install
 
@@ -50,8 +50,14 @@ More in [`examples/`](examples): list channels, schedule a post with an uploaded
 - Base URL: `.base_url(...)` or `INDRAVA_BASE_URL`; the default is `https://api.indrava.net`.
 - Errors: `indrava::Error::Api { status, body, retry_after }` with `.status()`, `.code()`, `.data()`; other variants for transport, input and decoding failures.
 - Retries: a 429 is retried up to `max_retries` (default 2) after the `Retry-After` wait. An idempotency key goes in `CallOptions`.
-- Paging: `client.pages("posts.list", json!({ "limit": 100 }))?` then `pager.next().await?` per item, following `cursor`.
+- Paging: `client.pages("posts.list", json!({ "limit": 100 }))?` then `pager.next().await?` per item, following the `X-Next-Cursor` header.
 - Uploads: `client.upload(bytes, "photo.png", "image/png", None)` returns the media item; use its `id` in `mediaIds`.
+- Large files: `client.upload_file(&bytes, "video.mp4", UploadOptions::default())` goes through the
+  resumable upload (`resume`, `on_progress`); `client.import_url(url, Value::Null)` adds a file from a
+  public address and `client.wait_for_media(id, WaitOptions::default())` waits until the library has it.
+- `client.wait_until_settled(post_id, WaitOptions::default())` polls a post until it is published,
+  failed, `partial`, or a draft again after its `mediaAsync` files failed.
+- A 403 `INSUFFICIENT_SCOPE` names the missing scope in `error.data()["required"]`.
 - Your own `reqwest::Client` (proxy, TLS, pool): `.http_client(...)`.
 
 ## Development

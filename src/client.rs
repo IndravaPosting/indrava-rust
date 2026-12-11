@@ -7,7 +7,7 @@ use std::collections::BTreeMap;
 use std::sync::Arc;
 use std::time::Duration;
 
-const VERSION: &str = env!("CARGO_PKG_VERSION");
+pub(crate) const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// Extra settings of one call.
 #[derive(Default, Clone, Debug)]
@@ -18,16 +18,16 @@ pub struct CallOptions {
     pub idempotency_key: Option<String>,
 }
 
-struct Inner {
-    api_key: String,
-    base_url: String,
-    max_retries: u32,
-    http: reqwest::Client,
+pub(crate) struct Inner {
+    pub(crate) api_key: String,
+    pub(crate) base_url: String,
+    pub(crate) max_retries: u32,
+    pub(crate) http: reqwest::Client,
 }
 
 /// The API client; cheap to clone. `Client::new()` reads `INDRAVA_API_KEY`.
 #[derive(Clone)]
-pub struct Client(Arc<Inner>);
+pub struct Client(pub(crate) Arc<Inner>);
 
 /// Builds a [`Client`].
 #[derive(Default)]
@@ -95,7 +95,7 @@ impl ClientBuilder {
 }
 
 /// Percent-encodes everything but the RFC 3986 unreserved characters.
-fn encode(s: &str) -> String {
+pub(crate) fn encode(s: &str) -> String {
     let mut out = String::new();
     for b in s.bytes() {
         match b {
@@ -184,11 +184,13 @@ impl Client {
         let input = serde_json::to_value(input).map_err(Error::Json)?;
         let (method, path, body) = build_request(operation, input)?;
         let url = format!("{}/api/v1{}", self.0.base_url, path);
-        self.send(method, &url, options, || match &body {
-            Some(b) => (Some(b.to_string().into_bytes()), None),
-            None => (None, None),
-        })
-        .await
+        Ok(self
+            .send(method, &url, options, || match &body {
+                Some(b) => Body::Json(b.to_string().into_bytes()),
+                None => Body::None,
+            })
+            .await?
+            .0)
     }
 
     /// Every item of a list that pages with `cursor` (`posts.list`, `media.list`), page after page.
@@ -210,18 +212,11 @@ impl Client {
         let query = client_id.map(|c| format!("?clientId={}", encode(c))).unwrap_or_default();
         let url = format!("{}/media/upload{}", self.0.base_url, query);
         let ct = content_type.to_string();
-        self.send("POST", &url, &CallOptions::default(), || (None, Some((content.clone(), safe.clone(), ct.clone())))).await
+        Ok(self.send("POST", &url, &CallOptions::default(), || Body::File(content.clone(), safe.clone(), ct.clone())).await?.0)
     }
 
-    /// `make` yields the JSON body bytes, or the multipart file (bytes, name, type); it runs once per attempt.
-    #[allow(clippy::type_complexity)]
-    async fn send(
-        &self,
-        method: &str,
-        url: &str,
-        options: &CallOptions,
-        make: impl Fn() -> (Option<Vec<u8>>, Option<(Vec<u8>, String, String)>),
-    ) -> Result<Value> {
+    /// `make` yields the body; it runs once per attempt. Answers the JSON and the `X-Next-Cursor` header.
+    pub(crate) async fn send(&self, method: &str, url: &str, options: &CallOptions, make: impl Fn() -> Body) -> Result<(Value, Option<String>)> {
         let method = reqwest::Method::from_bytes(method.as_bytes()).map_err(|e| Error::Input(e.to_string()))?;
         let mut attempt = 0;
         loop {
@@ -239,12 +234,13 @@ impl Client {
                 req = req.header("Idempotency-Key", key);
             }
             match make() {
-                (Some(json), _) => req = req.header("Content-Type", "application/json").body(json),
-                (None, Some((bytes, name, ct))) => {
+                Body::Json(json) => req = req.header("Content-Type", "application/json").body(json),
+                Body::Raw(bytes, ct) => req = req.header("Content-Type", ct).body(bytes),
+                Body::File(bytes, name, ct) => {
                     let part = Part::bytes(bytes).file_name(name).mime_str(&ct).map_err(Error::Http)?;
                     req = req.multipart(Form::new().part("file", part));
                 }
-                _ => {}
+                Body::None => {}
             }
             let res = req.send().await?;
             let status = res.status().as_u16();
@@ -255,6 +251,7 @@ impl Client {
                 .and_then(|v| v.trim().parse::<f64>().ok())
                 .filter(|s| s.is_finite() && *s >= 0.0)
                 .map(Duration::from_secs_f64);
+            let next = res.headers().get("x-next-cursor").and_then(|v| v.to_str().ok()).map(String::from);
             let text = res.text().await?;
             let decoded = if text.is_empty() {
                 None
@@ -262,7 +259,7 @@ impl Client {
                 Some(serde_json::from_str::<Value>(&text).unwrap_or_else(|_| serde_json::json!({ "message": text.chars().take(500).collect::<String>() })))
             };
             if (200..300).contains(&status) {
-                return Ok(decoded.unwrap_or(Value::Null));
+                return Ok((decoded.unwrap_or(Value::Null), next));
             }
             if status == 429 && attempt < self.0.max_retries {
                 attempt += 1;
@@ -272,6 +269,15 @@ impl Client {
             return Err(Error::Api { status, body: decoded, retry_after: if status == 429 { retry_after } else { None } });
         }
     }
+}
+
+/// A request body.
+#[derive(Clone)]
+pub(crate) enum Body {
+    None,
+    Json(Vec<u8>),
+    Raw(Vec<u8>, String),
+    File(Vec<u8>, String, String),
 }
 
 /// Walks a paged list item by item: `while let Some(item) = pager.next().await? { .. }`.
@@ -294,13 +300,24 @@ impl Pager {
             if self.done {
                 return Ok(None);
             }
-            let page = match self.client.call(&self.operation, Value::Object(self.input.clone())).await? {
+            let (method, path, body) = build_request(&self.operation, Value::Object(self.input.clone()))?;
+            let url = format!("{}/api/v1{}", self.client.0.base_url, path);
+            let (page, next) = self
+                .client
+                .send(method, &url, &CallOptions::default(), || body.as_ref().map_or(Body::None, |b| Body::Json(b.to_string().into_bytes())))
+                .await?;
+            let page = match page {
                 Value::Array(items) => items,
                 _ => Vec::new(),
             };
-            self.done = page.len() < self.limit;
-            if let Some(id) = page.last().and_then(|p| p.get("id")) {
-                self.input.insert("cursor".into(), id.clone());
+            // the server says where the next page starts; an older one only fills the page
+            if let Some(cursor) = next {
+                self.input.insert("cursor".into(), cursor.into());
+            } else {
+                self.done = page.len() < self.limit;
+                if let Some(id) = page.last().and_then(|p| p.get("id")) {
+                    self.input.insert("cursor".into(), id.clone());
+                }
             }
             self.buffer = page.into_iter();
         }

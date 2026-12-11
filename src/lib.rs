@@ -18,8 +18,10 @@
 mod api;
 mod client;
 mod error;
+mod helpers;
 mod operations;
 
 pub use api::*;
 pub use client::{CallOptions, Client, ClientBuilder, Pager};
 pub use error::{Error, Result};
+pub use helpers::{UploadOptions, WaitOptions};

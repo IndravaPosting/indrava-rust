@@ -5,6 +5,11 @@ use serde::Serialize;
 use serde_json::Value;
 
 impl Client {
+    /// Operations of `access`.
+    pub fn access(&self) -> Access<'_> {
+        Access(self)
+    }
+
     /// Operations of `advocacy`.
     pub fn advocacy(&self) -> Advocacy<'_> {
         Advocacy(self)
@@ -25,6 +30,11 @@ impl Client {
         AiTools(self)
     }
 
+    /// Operations of `aiWriting`.
+    pub fn ai_writing(&self) -> AiWriting<'_> {
+        AiWriting(self)
+    }
+
     /// Operations of `analytics`.
     pub fn analytics(&self) -> Analytics<'_> {
         Analytics(self)
@@ -40,14 +50,39 @@ impl Client {
         Approvals(self)
     }
 
+    /// Operations of `audit`.
+    pub fn audit(&self) -> Audit<'_> {
+        Audit(self)
+    }
+
     /// Operations of `automations`.
     pub fn automations(&self) -> Automations<'_> {
         Automations(self)
     }
 
+    /// Operations of `billing`.
+    pub fn billing(&self) -> Billing<'_> {
+        Billing(self)
+    }
+
     /// Operations of `bio`.
     pub fn bio(&self) -> Bio<'_> {
         Bio(self)
+    }
+
+    /// Operations of `board`.
+    pub fn board(&self) -> Board<'_> {
+        Board(self)
+    }
+
+    /// Operations of `brandKit`.
+    pub fn brand_kit(&self) -> BrandKit<'_> {
+        BrandKit(self)
+    }
+
+    /// Operations of `branding`.
+    pub fn branding(&self) -> Branding<'_> {
+        Branding(self)
     }
 
     /// Operations of `broadcasts`.
@@ -58,6 +93,16 @@ impl Client {
     /// Operations of `bulk`.
     pub fn bulk(&self) -> Bulk<'_> {
         Bulk(self)
+    }
+
+    /// Operations of `campaigns`.
+    pub fn campaigns(&self) -> Campaigns<'_> {
+        Campaigns(self)
+    }
+
+    /// Operations of `channelMove`.
+    pub fn channel_move(&self) -> ChannelMove<'_> {
+        ChannelMove(self)
     }
 
     /// Operations of `channelSets`.
@@ -85,9 +130,24 @@ impl Client {
         Competitors(self)
     }
 
+    /// Operations of `compose`.
+    pub fn compose(&self) -> Compose<'_> {
+        Compose(self)
+    }
+
+    /// Operations of `composePrefs`.
+    pub fn compose_prefs(&self) -> ComposePrefs<'_> {
+        ComposePrefs(self)
+    }
+
     /// Operations of `connections`.
     pub fn connections(&self) -> Connections<'_> {
         Connections(self)
+    }
+
+    /// Operations of `contacts`.
+    pub fn contacts(&self) -> Contacts<'_> {
+        Contacts(self)
     }
 
     /// Operations of `designs`.
@@ -95,14 +155,54 @@ impl Client {
         Designs(self)
     }
 
+    /// Operations of `destinations`.
+    pub fn destinations(&self) -> Destinations<'_> {
+        Destinations(self)
+    }
+
+    /// Operations of `developers`.
+    pub fn developers(&self) -> Developers<'_> {
+        Developers(self)
+    }
+
+    /// Operations of `drips`.
+    pub fn drips(&self) -> Drips<'_> {
+        Drips(self)
+    }
+
     /// Operations of `embed`.
     pub fn embed(&self) -> Embed<'_> {
         Embed(self)
     }
 
+    /// Operations of `evergreen`.
+    pub fn evergreen(&self) -> Evergreen<'_> {
+        Evergreen(self)
+    }
+
     /// Operations of `feeds`.
     pub fn feeds(&self) -> Feeds<'_> {
         Feeds(self)
+    }
+
+    /// Operations of `flags`.
+    pub fn flags(&self) -> Flags<'_> {
+        Flags(self)
+    }
+
+    /// Operations of `ga`.
+    pub fn ga(&self) -> Ga<'_> {
+        Ga(self)
+    }
+
+    /// Operations of `handoff`.
+    pub fn handoff(&self) -> Handoff<'_> {
+        Handoff(self)
+    }
+
+    /// Operations of `home`.
+    pub fn home(&self) -> Home<'_> {
+        Home(self)
     }
 
     /// Operations of `ideas`.
@@ -125,6 +225,11 @@ impl Client {
         Info(self)
     }
 
+    /// Operations of `knowledge`.
+    pub fn knowledge(&self) -> Knowledge<'_> {
+        Knowledge(self)
+    }
+
     /// Operations of `limits`.
     pub fn limits(&self) -> Limits<'_> {
         Limits(self)
@@ -133,6 +238,16 @@ impl Client {
     /// Operations of `links`.
     pub fn links(&self) -> Links<'_> {
         Links(self)
+    }
+
+    /// Operations of `listening`.
+    pub fn listening(&self) -> Listening<'_> {
+        Listening(self)
+    }
+
+    /// Operations of `lists`.
+    pub fn lists(&self) -> Lists<'_> {
+        Lists(self)
     }
 
     /// Operations of `lookup`.
@@ -155,6 +270,11 @@ impl Client {
         MediaOrganise(self)
     }
 
+    /// Operations of `mediaSubmit`.
+    pub fn media_submit(&self) -> MediaSubmit<'_> {
+        MediaSubmit(self)
+    }
+
     /// Operations of `members`.
     pub fn members(&self) -> Members<'_> {
         Members(self)
@@ -175,6 +295,11 @@ impl Client {
         Pause(self)
     }
 
+    /// Operations of `planning`.
+    pub fn planning(&self) -> Planning<'_> {
+        Planning(self)
+    }
+
     /// Operations of `postHistory`.
     pub fn post_history(&self) -> PostHistory<'_> {
         PostHistory(self)
@@ -183,6 +308,11 @@ impl Client {
     /// Operations of `postNotes`.
     pub fn post_notes(&self) -> PostNotes<'_> {
         PostNotes(self)
+    }
+
+    /// Operations of `postRepost`.
+    pub fn post_repost(&self) -> PostRepost<'_> {
+        PostRepost(self)
     }
 
     /// Operations of `postRules`.
@@ -205,6 +335,11 @@ impl Client {
         Posts(self)
     }
 
+    /// Operations of `preferences`.
+    pub fn preferences(&self) -> Preferences<'_> {
+        Preferences(self)
+    }
+
     /// Operations of `queue`.
     pub fn queue(&self) -> Queue<'_> {
         Queue(self)
@@ -220,6 +355,11 @@ impl Client {
         Reports(self)
     }
 
+    /// Operations of `research`.
+    pub fn research(&self) -> Research<'_> {
+        Research(self)
+    }
+
     /// Operations of `reviewLinks`.
     pub fn review_links(&self) -> ReviewLinks<'_> {
         ReviewLinks(self)
@@ -228,6 +368,11 @@ impl Client {
     /// Operations of `setTemplates`.
     pub fn set_templates(&self) -> SetTemplates<'_> {
         SetTemplates(self)
+    }
+
+    /// Operations of `settings`.
+    pub fn settings(&self) -> Settings<'_> {
+        Settings(self)
     }
 
     /// Operations of `signatures`.
@@ -245,6 +390,11 @@ impl Client {
         Snippets(self)
     }
 
+    /// Operations of `stock`.
+    pub fn stock(&self) -> Stock<'_> {
+        Stock(self)
+    }
+
     /// Operations of `tags`.
     pub fn tags(&self) -> Tags<'_> {
         Tags(self)
@@ -255,9 +405,19 @@ impl Client {
         Tasks(self)
     }
 
+    /// Operations of `ugc`.
+    pub fn ugc(&self) -> Ugc<'_> {
+        Ugc(self)
+    }
+
     /// Operations of `usage`.
     pub fn usage(&self) -> Usage<'_> {
         Usage(self)
+    }
+
+    /// Operations of `views`.
+    pub fn views(&self) -> Views<'_> {
+        Views(self)
     }
 
     /// Operations of `watermarks`.
@@ -269,15 +429,145 @@ impl Client {
     pub fn webhooks(&self) -> Webhooks<'_> {
         Webhooks(self)
     }
+
+    /// Operations of `workspaceDeletion`.
+    pub fn workspace_deletion(&self) -> WorkspaceDeletion<'_> {
+        WorkspaceDeletion(self)
+    }
+
+    /// Operations of `xCredits`.
+    pub fn x_credits(&self) -> XCredits<'_> {
+        XCredits(self)
+    }
+}
+
+/// Operations of `access`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Access<'a>(&'a Client);
+
+impl Access<'_> {
+    /// Give a member a role and the own-posts-only switch (`PUT /settings/access/members/{userId}`)
+    pub async fn assign(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("access.assign", input).await
+    }
+
+    /// Who can use one channel (`GET /channels/{id}/access`)
+    pub async fn for_channel(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("access.forChannel", input).await
+    }
+
+    /// Get the workspace's access overlay (`GET /settings/access`)
+    pub async fn overview(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("access.overview", input).await
+    }
+
+    /// Delete a custom role (`DELETE /settings/access/roles/{id}`)
+    pub async fn remove_role(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("access.removeRole", input).await
+    }
+
+    /// Create or update a custom role (`POST /settings/access/roles`)
+    pub async fn save_role(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("access.saveRole", input).await
+    }
+
+    /// Set one member's level on one channel (`PUT /settings/access/members/{userId}/channels/{channelId}`)
+    pub async fn set_channel(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("access.setChannel", input).await
+    }
 }
 
 /// Operations of `advocacy`. Each takes the flat input (path, query and body fields together); pass `()` for none.
 pub struct Advocacy<'a>(&'a Client);
 
 impl Advocacy<'_> {
+    /// Add advocates by email (`POST /advocacy/advocates`)
+    pub async fn advocate_add(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.advocateAdd", input).await
+    }
+
+    /// Add a workspace member as an advocate (`POST /advocacy/advocates/member`)
+    pub async fn advocate_add_member(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.advocateAddMember", input).await
+    }
+
+    /// Mail an advocate their link again (`POST /advocacy/advocates/{id}/invite`)
+    pub async fn advocate_invite(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.advocateInvite", input).await
+    }
+
+    /// Get an advocate's personal link (`POST /advocacy/advocates/{id}/link`)
+    pub async fn advocate_link(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.advocateLink", input).await
+    }
+
+    /// Remove an advocate (`DELETE /advocacy/advocates/{id}`)
+    pub async fn advocate_remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.advocateRemove", input).await
+    }
+
+    /// One advocate's advocacy figures (`GET /advocacy/advocates/{advocateId}/report`)
+    pub async fn advocate_report(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.advocateReport", input).await
+    }
+
+    /// Withdraw an advocate's links (`POST /advocacy/advocates/{id}/revoke`)
+    pub async fn advocate_revoke(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.advocateRevoke", input).await
+    }
+
+    /// Change an advocate (`PATCH /advocacy/advocates/{id}`)
+    pub async fn advocate_update(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.advocateUpdate", input).await
+    }
+
+    /// List a programme's advocates (`GET /advocacy/advocates`)
+    pub async fn advocates(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.advocates", input).await
+    }
+
+    /// Read the programme's feed now (`POST /advocacy/programs/{programId}/feed/run`)
+    pub async fn feed_run(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.feedRun", input).await
+    }
+
+    /// Make a draft story from a post (`POST /advocacy/stories/from-post`)
+    pub async fn from_post(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.fromPost", input).await
+    }
+
     /// Advocacy leaderboard: points, shares and clicks per advocate (`GET /advocacy/leaderboard`)
     pub async fn leaderboard(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("advocacy.leaderboard", input).await
+    }
+
+    /// Delete an advocacy programme (`DELETE /advocacy/programs/{id}`)
+    pub async fn program_remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.programRemove", input).await
+    }
+
+    /// Create or update an advocacy programme (`POST /advocacy/programs`)
+    pub async fn program_save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.programSave", input).await
+    }
+
+    /// List advocacy programmes (`GET /advocacy/programs`)
+    pub async fn programs(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.programs", input).await
+    }
+
+    /// Advocacy report of a programme (`GET /advocacy/report`)
+    pub async fn report(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.report", input).await
+    }
+
+    /// Advocacy report as CSV (`GET /advocacy/report/csv`)
+    pub async fn report_csv(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.reportCsv", input).await
+    }
+
+    /// Schedule a story to the caller's own channels (`POST /advocacy/stories/{storyId}/schedule`)
+    pub async fn schedule(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.schedule", input).await
     }
 
     /// List advocacy stories (`GET /advocacy/stories`)
@@ -285,9 +575,44 @@ impl Advocacy<'_> {
         self.0.call("advocacy.stories", input).await
     }
 
+    /// Delete a story (`DELETE /advocacy/stories/{id}`)
+    pub async fn story_remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.storyRemove", input).await
+    }
+
     /// Create or update an advocacy story (a draft until published) (`POST /advocacy/stories`)
     pub async fn story_save(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("advocacy.storySave", input).await
+    }
+
+    /// Publish, archive or reopen a story (`POST /advocacy/stories/{id}/status`)
+    pub async fn story_status(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.storyStatus", input).await
+    }
+
+    /// Accept or decline a suggestion (`POST /advocacy/suggestions/{id}/decision`)
+    pub async fn suggestion_decide(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.suggestionDecide", input).await
+    }
+
+    /// List advocates' story suggestions (`GET /advocacy/suggestions`)
+    pub async fn suggestions(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.suggestions", input).await
+    }
+
+    /// Delete a topic (`DELETE /advocacy/topics/{id}`)
+    pub async fn topic_remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.topicRemove", input).await
+    }
+
+    /// Create or rename a topic (`POST /advocacy/topics`)
+    pub async fn topic_save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.topicSave", input).await
+    }
+
+    /// List a programme's topics (`GET /advocacy/topics`)
+    pub async fn topics(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("advocacy.topics", input).await
     }
 }
 
@@ -305,6 +630,21 @@ impl Agent<'_> {
 pub struct Ai<'a>(&'a Client);
 
 impl Ai<'_> {
+    /// Check a post before it is scheduled (`POST /posts/check`)
+    pub async fn check(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("ai.check", input).await
+    }
+
+    /// List where each platform takes an AI-generated declaration (`GET /ai/disclosure`)
+    pub async fn disclosure(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("ai.disclosure", input).await
+    }
+
+    /// Write a post for each channel, in each channel's voice (`POST /ai/channel-drafts`)
+    pub async fn draft(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("ai.draft", input).await
+    }
+
     /// List the image and video generators and the credits left (`GET /media/generate/options`)
     pub async fn generation(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("ai.generation", input).await
@@ -315,6 +655,21 @@ impl Ai<'_> {
         self.0.call("ai.image", input).await
     }
 
+    /// Rewrite a post with a named action (`POST /ai/rewrite-action`)
+    pub async fn rewrite(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("ai.rewrite", input).await
+    }
+
+    /// Cut a long text into thread parts that fit a channel (`POST /posts/split`)
+    pub async fn split(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("ai.split", input).await
+    }
+
+    /// Get whether AI is available and this month's use (`GET /ai/status`)
+    pub async fn status(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("ai.status", input).await
+    }
+
     /// Start generating a video into the media library (`POST /media/generate/video`)
     pub async fn video_start(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("ai.videoStart", input).await
@@ -323,6 +678,21 @@ impl Ai<'_> {
     /// Get the state of a video generation (`GET /media/generate/video/{id}`)
     pub async fn video_status(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("ai.videoStatus", input).await
+    }
+
+    /// Get the brand voice (`GET /ai/voice`)
+    pub async fn voice_get(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("ai.voice.get", input).await
+    }
+
+    /// Learn the voice again from the best posts and the examples (`POST /ai/voice/regenerate`)
+    pub async fn voice_regenerate(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("ai.voice.regenerate", input).await
+    }
+
+    /// Set the brand voice (`PUT /ai/voice`)
+    pub async fn voice_save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("ai.voice.save", input).await
     }
 }
 
@@ -371,10 +741,165 @@ impl AiTools<'_> {
     }
 }
 
+/// Operations of `aiWriting`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct AiWriting<'a>(&'a Client);
+
+impl AiWriting<'_> {
+    /// Get a channel's AI queue filler (`GET /ai/autofill/{channelId}`)
+    pub async fn autofill_get(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.autofill.get", input).await
+    }
+
+    /// Fill a channel's next empty slot, or its week, now (`POST /ai/autofill/{channelId}/run`)
+    pub async fn autofill_run(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.autofill.run", input).await
+    }
+
+    /// Set a channel's AI queue filler (`PUT /ai/autofill/{channelId}`)
+    pub async fn autofill_set(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.autofill.set", input).await
+    }
+
+    /// Write one draft per topic for a channel (`POST /ai/batch`)
+    pub async fn batch(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.batch", input).await
+    }
+
+    /// List the built-in writing styles, prompt categories, prompts and commands (`GET /ai/catalogue`)
+    pub async fn catalogue(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.catalogue", input).await
+    }
+
+    /// Apply a free instruction to a post or a selection (`POST /ai/command`)
+    pub async fn command(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.command", input).await
+    }
+
+    /// Read the text of a document, audio or video file (`POST /ai/extract/file`)
+    pub async fn extract_file(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.extract.file", input).await
+    }
+
+    /// Read the text of a web page or YouTube video (`POST /ai/extract/url`)
+    pub async fn extract_url(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.extract.url", input).await
+    }
+
+    /// Judge a post's opening line (`POST /ai/hooks/check`)
+    pub async fn hooks_check(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.hooks.check", input).await
+    }
+
+    /// Write thread ideas, opening hooks, a rewritten hook, a story version or endings (`POST /ai/hooks`)
+    pub async fn hooks_run(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.hooks.run", input).await
+    }
+
+    /// List standing instructions (`GET /ai/instructions`)
+    pub async fn instructions_list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.instructions.list", input).await
+    }
+
+    /// Set a standing instruction for a command (`PUT /ai/instructions`)
+    pub async fn instructions_set(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.instructions.set", input).await
+    }
+
+    /// Get the workspace's own AI model (`GET /settings/ai-key`)
+    pub async fn own_key_get(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.ownKey.get", input).await
+    }
+
+    /// Stop using the workspace's own AI model (`DELETE /settings/ai-key`)
+    pub async fn own_key_remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.ownKey.remove", input).await
+    }
+
+    /// Use the workspace's own AI model (`PUT /settings/ai-key`)
+    pub async fn own_key_save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.ownKey.save", input).await
+    }
+
+    /// Predict a draft's engagement on a channel (`POST /ai/predict`)
+    pub async fn predict(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.predict", input).await
+    }
+
+    /// List saved prompts (`GET /ai/prompts`)
+    pub async fn prompts_list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.prompts.list", input).await
+    }
+
+    /// Delete a saved prompt (`DELETE /ai/prompts/{id}`)
+    pub async fn prompts_remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.prompts.remove", input).await
+    }
+
+    /// Save a prompt (`POST /ai/prompts`)
+    pub async fn prompts_save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.prompts.save", input).await
+    }
+
+    /// Save generated texts as drafts (`POST /ai/drafts`)
+    pub async fn save_drafts(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.saveDrafts", input).await
+    }
+
+    /// Rewrite a post as spintax (`POST /ai/spintax`)
+    pub async fn spintax(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.spintax", input).await
+    }
+
+    /// Write a first batch of drafts: one per category per channel (`POST /ai/strategy/drafts`)
+    pub async fn strategy_drafts(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.strategy.drafts", input).await
+    }
+
+    /// Propose platforms, content categories and a weekly schedule (`POST /ai/strategy`)
+    pub async fn strategy_propose(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.strategy.propose", input).await
+    }
+
+    /// Translate a post into several languages (`POST /ai/translations`)
+    pub async fn translate(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.translate", input).await
+    }
+
+    /// Write 3 to 5 scored versions of a post per channel (`POST /ai/versions`)
+    pub async fn versions(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.versions", input).await
+    }
+
+    /// Record an edit to, or rejection of, an AI text (`POST /ai/voice/feedback`)
+    pub async fn voice_learning_feedback(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.voiceLearning.feedback", input).await
+    }
+
+    /// Queue learning the voice from past posts (`POST /ai/voice/learn`)
+    pub async fn voice_learning_from_posts(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.voiceLearning.fromPosts", input).await
+    }
+
+    /// Learn the voice from past posts now (`POST /ai/voice/learn-now`)
+    pub async fn voice_learning_from_posts_now(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.voiceLearning.fromPostsNow", input).await
+    }
+
+    /// Learn voice, audience and products from a web page (`POST /ai/voice/learn-website`)
+    pub async fn voice_learning_from_website(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("aiWriting.voiceLearning.fromWebsite", input).await
+    }
+}
+
 /// Operations of `analytics`. Each takes the flat input (path, query and body fields together); pass `()` for none.
 pub struct Analytics<'a>(&'a Client);
 
 impl Analytics<'_> {
+    /// Every post of a period, made in Indrava or found on the platform (`GET /analytics/all-posts`)
+    pub async fn all_posts(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("analytics.allPosts", input).await
+    }
+
     /// A channel's audience by age, gender, country, city and language (`GET /analytics/channels/{id}/audience`)
     pub async fn audience(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("analytics.audience", input).await
@@ -415,9 +940,34 @@ impl Analytics<'_> {
         self.0.call("analytics.overview", input).await
     }
 
+    /// List the platforms that report numbers (`GET /analytics/platforms`)
+    pub async fn platforms(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("analytics.platforms", input).await
+    }
+
+    /// Latest totals of each post published in the last 90 days (`GET /analytics/post-totals`)
+    pub async fn post_totals(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("analytics.postTotals", input).await
+    }
+
+    /// The latest numbers of many posts, per channel (`GET /analytics/posts/latest`)
+    pub async fn posts_latest(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("analytics.postsLatest", input).await
+    }
+
+    /// Everything a client report needs for one period (`GET /analytics/report`)
+    pub async fn report(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("analytics.report", input).await
+    }
+
     /// Read posts made outside Indrava and the audience split now (`POST /analytics/sync-external`)
     pub async fn sync_external(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("analytics.syncExternal", input).await
+    }
+
+    /// When the numbers were last read and when the next reads run (`GET /analytics/sync-status`)
+    pub async fn sync_status(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("analytics.syncStatus", input).await
     }
 
     /// Performance per tag in a period (`GET /analytics/tags`)
@@ -435,6 +985,51 @@ impl Analytics<'_> {
 pub struct AnalyticsPrefs<'a>(&'a Client);
 
 impl AnalyticsPrefs<'_> {
+    /// Add a note to the charts on one day (`POST /analytics/annotations`)
+    pub async fn add_annotation(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("analyticsPrefs.addAnnotation", input).await
+    }
+
+    /// Chart notes of a period (`GET /analytics/annotations`)
+    pub async fn annotations(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("analyticsPrefs.annotations", input).await
+    }
+
+    /// List the workspace's metric goals (`GET /analytics/goals`)
+    pub async fn goals(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("analyticsPrefs.goals", input).await
+    }
+
+    /// The analytics tiles and columns the caller chose (`GET /analytics/metric-set`)
+    pub async fn metric_set(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("analyticsPrefs.metricSet", input).await
+    }
+
+    /// Score one channel's week again now (`POST /analytics/takeaways/{channelId}/refresh`)
+    pub async fn refresh_takeaway(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("analyticsPrefs.refreshTakeaway", input).await
+    }
+
+    /// Delete a chart note (`DELETE /analytics/annotations/{id}`)
+    pub async fn remove_annotation(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("analyticsPrefs.removeAnnotation", input).await
+    }
+
+    /// Remove the goal of one metric (`DELETE /settings/analytics-goals/{metric}`)
+    pub async fn remove_goal(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("analyticsPrefs.removeGoal", input).await
+    }
+
+    /// Choose the analytics tiles and columns to show (`PUT /analytics/metric-set`)
+    pub async fn save_metric_set(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("analyticsPrefs.saveMetricSet", input).await
+    }
+
+    /// Set the goal of one metric (`PUT /settings/analytics-goals`)
+    pub async fn set_goal(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("analyticsPrefs.setGoal", input).await
+    }
+
     /// The weekly score and suggestions of each channel (`GET /analytics/takeaways`)
     pub async fn takeaways(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("analyticsPrefs.takeaways", input).await
@@ -460,9 +1055,24 @@ impl Approvals<'_> {
         self.0.call("approvals.list", input).await
     }
 
+    /// Record an approval given outside Indrava (`POST /settings/approvals/record`)
+    pub async fn record_elsewhere(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("approvals.recordElsewhere", input).await
+    }
+
     /// Submit up to 100 drafts for approval in one call (`POST /posts/submissions`)
     pub async fn request_many(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("approvals.requestMany", input).await
+    }
+
+    /// Get the approval workflow of the workspace or one client (`GET /settings/approvals`)
+    pub async fn settings_get(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("approvals.settings.get", input).await
+    }
+
+    /// Set the approval workflow of the workspace or one client (`PUT /settings/approvals`)
+    pub async fn settings_set(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("approvals.settings.set", input).await
     }
 
     /// Submit a draft: for approval, or straight to the calendar when none is needed (`POST /posts/{postId}/submit`)
@@ -474,15 +1084,60 @@ impl Approvals<'_> {
     pub async fn withdraw(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("approvals.withdraw", input).await
     }
+
+    /// List named approval workflows (`GET /settings/approvals/workflows`)
+    pub async fn workflows_list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("approvals.workflows.list", input).await
+    }
+
+    /// Delete a named approval workflow (`DELETE /settings/approvals/workflows/{id}`)
+    pub async fn workflows_remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("approvals.workflows.remove", input).await
+    }
+
+    /// Create or replace a named approval workflow (`POST /settings/approvals/workflows`)
+    pub async fn workflows_save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("approvals.workflows.save", input).await
+    }
+}
+
+/// Operations of `audit`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Audit<'a>(&'a Client);
+
+impl Audit<'_> {
+    /// List the actions the audit trail records (`GET /settings/audit/actions`)
+    pub async fn actions(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("audit.actions", input).await
+    }
+
+    /// List the workspace's audit trail (`GET /settings/audit`)
+    pub async fn list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("audit.list", input).await
+    }
 }
 
 /// Operations of `automations`. Each takes the flat input (path, query and body fields together); pass `()` for none.
 pub struct Automations<'a>(&'a Client);
 
 impl Automations<'_> {
+    /// Platforms comment rules work on (`GET /automations/comment-providers`)
+    pub async fn comment_providers(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("automations.commentProviders", input).await
+    }
+
     /// People who gave an address in an automation flow (`GET /automations/contacts`)
     pub async fn contacts(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("automations.contacts", input).await
+    }
+
+    /// Flow contacts as CSV (`GET /automations/contacts/csv`)
+    pub async fn contacts_csv(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("automations.contactsCsv", input).await
+    }
+
+    /// Rules each channel's new posts join by default (`GET /automations/defaults`)
+    pub async fn defaults(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("automations.defaults", input).await
     }
 
     /// Delete a published post at the platform (the post stays in Indrava) (`DELETE /posts/{id}/published`)
@@ -500,9 +1155,19 @@ impl Automations<'_> {
         self.0.call("automations.followUps", input).await
     }
 
+    /// The rules a post can be picked for (`GET /automations/posts/{postId}`)
+    pub async fn for_post(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("automations.forPost", input).await
+    }
+
     /// Automation run history across rules, filtered by rule, status and dates (`GET /automations/history`)
     pub async fn history(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("automations.history", input).await
+    }
+
+    /// A post's timed automation jobs (`GET /automations/posts/{postId}/jobs`)
+    pub async fn jobs_for_post(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("automations.jobsForPost", input).await
     }
 
     /// List automation rules (`GET /automations`)
@@ -515,14 +1180,34 @@ impl Automations<'_> {
         self.0.call("automations.numbers", input).await
     }
 
+    /// Pick a post for a rule, or take it out (`POST /automations/{ruleId}/posts`)
+    pub async fn pick(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("automations.pick", input).await
+    }
+
     /// Posts ranked by how many automation runs they brought (`GET /automations/posts`)
     pub async fn post_ranking(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("automations.postRanking", input).await
     }
 
+    /// A direct-message campaign's recap (`GET /automations/{ruleId}/recap`)
+    pub async fn recap(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("automations.recap", input).await
+    }
+
     /// Delete an automation rule and its run history (`DELETE /automations/{id}`)
     pub async fn remove(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("automations.remove", input).await
+    }
+
+    /// Set the order rules see a message in (`POST /automations/order`)
+    pub async fn reorder(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("automations.reorder", input).await
+    }
+
+    /// Platforms a repost action works on (`GET /automations/repost-providers`)
+    pub async fn repost_providers(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("automations.repostProviders", input).await
     }
 
     /// A rule's 50 newest runs: what it did, or why it could not (`GET /automations/{ruleId}/runs`)
@@ -534,20 +1219,225 @@ impl Automations<'_> {
     pub async fn save(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("automations.save", input).await
     }
+
+    /// Create a rule-builder rule, or with `id` change one (`POST /automations/rules`)
+    pub async fn save_rule(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("automations.saveRule", input).await
+    }
+
+    /// Set the rules a channel's new posts join (`PUT /automations/defaults/{channelId}`)
+    pub async fn set_defaults(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("automations.setDefaults", input).await
+    }
+
+    /// Ready-made rule structures (`GET /automations/templates`)
+    pub async fn templates(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("automations.templates", input).await
+    }
+
+    /// Try a comment rule without saving it (`POST /automations/test`)
+    pub async fn test(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("automations.test", input).await
+    }
+
+    /// Automatic answers used this month (`GET /automations/usage`)
+    pub async fn usage(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("automations.usage", input).await
+    }
+}
+
+/// Operations of `billing`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Billing<'a>(&'a Client);
+
+impl Billing<'_> {
+    /// List the workspace's invoices (`GET /settings/billing/invoices`)
+    pub async fn invoices(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("billing.invoices", input).await
+    }
+
+    /// Preview the next invoice after a plan change (`GET /settings/billing/preview`)
+    pub async fn preview(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("billing.preview", input).await
+    }
+
+    /// The discount offered in place of cancelling (`GET /settings/billing/retention`)
+    pub async fn retention(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("billing.retention", input).await
+    }
+
+    /// The workspace's plan, usage of each limit and the plans on offer (`GET /usage/billing`)
+    pub async fn status(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("billing.status", input).await
+    }
 }
 
 /// Operations of `bio`. Each takes the flat input (path, query and body fields together); pass `()` for none.
 pub struct Bio<'a>(&'a Client);
 
 impl Bio<'_> {
+    /// Copy a page under a new address (`POST /links/bio/{id}/clone`)
+    pub async fn clone(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("bio.clone", input).await
+    }
+
+    /// Read a public Linktree page into a draft (`POST /links/bio/import-linktree`)
+    pub async fn import_linktree(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("bio.importLinktree", input).await
+    }
+
+    /// Add a channel's last 50 posts to the grid (`POST /links/bio/import-posts`)
+    pub async fn import_posts(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("bio.importPosts", input).await
+    }
+
     /// List link-in-bio pages with their public addresses (`GET /links/bio`)
     pub async fn list(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("bio.list", input).await
     }
 
+    /// A post's links in the page grid (`GET /links/bio/posts/{postId}`)
+    pub async fn post_links(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("bio.postLinks", input).await
+    }
+
+    /// Render an unsaved page as HTML (`POST /links/bio/preview`)
+    pub async fn preview(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("bio.preview", input).await
+    }
+
+    /// Delete a link-in-bio page (`DELETE /links/bio/{id}`)
+    pub async fn remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("bio.remove", input).await
+    }
+
+    /// Delete one sign-up (`DELETE /links/bio/signups/{id}`)
+    pub async fn remove_signup(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("bio.removeSignup", input).await
+    }
+
+    /// Create or replace a link-in-bio page (`POST /links/bio`)
+    pub async fn save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("bio.save", input).await
+    }
+
+    /// Put a post in the page grid with its links (`PUT /links/bio/posts/{postId}`)
+    pub async fn set_post_links(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("bio.setPostLinks", input).await
+    }
+
+    /// List the addresses left in a page's sign-up form (`GET /links/bio/{id}/signups`)
+    pub async fn signups(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("bio.signups", input).await
+    }
+
+    /// A page's sign-ups as CSV (`GET /links/bio/{id}/signups.csv`)
+    pub async fn signups_csv(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("bio.signupsCsv", input).await
+    }
+
     /// Views, clicks and click-through of a bio page (`GET /links/bio/{id}/stats`)
     pub async fn stats(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("bio.stats", input).await
+    }
+
+    /// A page's numbers as CSV (`GET /links/bio/{id}/stats.csv`)
+    pub async fn stats_csv(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("bio.statsCsv", input).await
+    }
+}
+
+/// Operations of `board`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Board<'a>(&'a Client);
+
+impl Board<'_> {
+    /// Assign posts to a member (`POST /posts/board/assignee`)
+    pub async fn assign(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("board.assign", input).await
+    }
+
+    /// Stage and assignee of posts (`GET /posts/board/assignments`)
+    pub async fn assignments(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("board.assignments", input).await
+    }
+
+    /// Next free posting times of a channel (`GET /slots/{channelId}/free`)
+    pub async fn free_slots(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("board.freeSlots", input).await
+    }
+
+    /// A channel's feed grid (`GET /posts/board/grid/{channelId}`)
+    pub async fn grid(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("board.grid", input).await
+    }
+
+    /// Move posts to a stage (`POST /posts/board/stage`)
+    pub async fn set_stage(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("board.setStage", input).await
+    }
+
+    /// Delete a board stage (`DELETE /settings/board-stages/{id}`)
+    pub async fn stage_remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("board.stageRemove", input).await
+    }
+
+    /// Reorder the board's stages (`PUT /settings/board-stages/order`)
+    pub async fn stage_reorder(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("board.stageReorder", input).await
+    }
+
+    /// Create or rename a board stage (`POST /settings/board-stages`)
+    pub async fn stage_save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("board.stageSave", input).await
+    }
+
+    /// List the board's stages (`GET /posts/board/stages`)
+    pub async fn stages(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("board.stages", input).await
+    }
+}
+
+/// Operations of `brandKit`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct BrandKit<'a>(&'a Client);
+
+impl BrandKit<'_> {
+    /// The brand kit templates are filled with (`GET /designs/brand-kit`)
+    pub async fn get(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("brandKit.get", input).await
+    }
+
+    /// Reset the brand kit (`DELETE /settings/brand-kit`)
+    pub async fn reset(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("brandKit.reset", input).await
+    }
+
+    /// Save the brand kit (`PUT /settings/brand-kit`)
+    pub async fn save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("brandKit.save", input).await
+    }
+}
+
+/// Operations of `branding`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Branding<'a>(&'a Client);
+
+impl Branding<'_> {
+    /// Clear the white-label brand (`DELETE /settings/branding`)
+    pub async fn clear(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("branding.clear", input).await
+    }
+
+    /// The brand the app shows the caller (`GET /settings/branding/current`)
+    pub async fn get(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("branding.get", input).await
+    }
+
+    /// Save the white-label brand (`PUT /settings/branding`)
+    pub async fn save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("branding.save", input).await
+    }
+
+    /// The stored white-label brand (`GET /settings/branding`)
+    pub async fn settings(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("branding.settings", input).await
     }
 }
 
@@ -555,6 +1445,26 @@ impl Bio<'_> {
 pub struct Broadcasts<'a>(&'a Client);
 
 impl Broadcasts<'_> {
+    /// What went out under a broadcast campaign, per partner (`GET /broadcasts/campaigns/{campaignId}/history`)
+    pub async fn campaigns_history(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("broadcasts.campaigns.history", input).await
+    }
+
+    /// List broadcast campaigns (`GET /broadcasts/campaigns`)
+    pub async fn campaigns_list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("broadcasts.campaigns.list", input).await
+    }
+
+    /// Delete a broadcast campaign (`DELETE /broadcasts/campaigns/{id}`)
+    pub async fn campaigns_remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("broadcasts.campaigns.remove", input).await
+    }
+
+    /// Create a broadcast campaign, or change one with `id` (`POST /broadcasts/campaigns`)
+    pub async fn campaigns_save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("broadcasts.campaigns.save", input).await
+    }
+
     /// Export broadcast groups and saved messages (`GET /broadcasts/export`)
     pub async fn export(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("broadcasts.export", input).await
@@ -573,6 +1483,11 @@ impl Broadcasts<'_> {
     /// Set a group's partners (`PUT /broadcasts/groups/{id}/members`)
     pub async fn groups_members(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("broadcasts.groups.members", input).await
+    }
+
+    /// Change some fields of a broadcast group (`PATCH /broadcasts/groups/{id}`)
+    pub async fn groups_patch(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("broadcasts.groups.patch", input).await
     }
 
     /// Delete a broadcast group (`DELETE /broadcasts/groups/{id}`)
@@ -620,6 +1535,16 @@ impl Broadcasts<'_> {
         self.0.call("broadcasts.messages.versions", input).await
     }
 
+    /// Change the same fields on many broadcast partners (`POST /broadcasts/partners/bulk`)
+    pub async fn partners_bulk(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("broadcasts.partners.bulk", input).await
+    }
+
+    /// Check partner webhooks without posting (`POST /broadcasts/partners/check`)
+    pub async fn partners_check(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("broadcasts.partners.check", input).await
+    }
+
     /// Export broadcast partners (`GET /broadcasts/partners/export`)
     pub async fn partners_export(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("broadcasts.partners.export", input).await
@@ -633,6 +1558,11 @@ impl Broadcasts<'_> {
     /// List broadcast partners (`GET /broadcasts/partners`)
     pub async fn partners_list(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("broadcasts.partners.list", input).await
+    }
+
+    /// Change some fields of a broadcast partner (`PATCH /broadcasts/partners/{id}`)
+    pub async fn partners_patch(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("broadcasts.partners.patch", input).await
     }
 
     /// Delete a broadcast partner (`DELETE /broadcasts/partners/{id}`)
@@ -668,6 +1598,11 @@ impl Broadcasts<'_> {
     /// Preview a broadcast for one partner (`POST /broadcasts/preview`)
     pub async fn preview(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("broadcasts.preview", input).await
+    }
+
+    /// Send a group's broadcast to its test webhook (`POST /broadcasts/send-test`)
+    pub async fn send_test(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("broadcasts.sendTest", input).await
     }
 
     /// List what each partner received (`GET /broadcasts/sends`)
@@ -715,6 +1650,11 @@ impl Broadcasts<'_> {
 pub struct Bulk<'a>(&'a Client);
 
 impl Bulk<'_> {
+    /// Import one row (`POST /posts/bulk/row`)
+    pub async fn create_row(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("bulk.createRow", input).await
+    }
+
     /// Export the plan as a CSV (`GET /posts/export/plan`)
     pub async fn export(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("bulk.export", input).await
@@ -725,9 +1665,99 @@ impl Bulk<'_> {
         self.0.call("bulk.import", input).await
     }
 
+    /// Read the title and description of many addresses (`POST /posts/bulk/links`)
+    pub async fn links(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("bulk.links", input).await
+    }
+
+    /// Send one pin to many boards (`POST /posts/bulk/pinterest`)
+    pub async fn pinterest(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("bulk.pinterest", input).await
+    }
+
     /// Download the CSV template for bulk import (`GET /posts/import/template`)
     pub async fn template(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("bulk.template", input).await
+    }
+
+    /// Check import rows without creating anything (`POST /posts/bulk/validate`)
+    pub async fn validate(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("bulk.validate", input).await
+    }
+}
+
+/// Operations of `campaigns`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Campaigns<'a>(&'a Client);
+
+impl Campaigns<'_> {
+    /// Add posts to a campaign (`POST /posts/campaigns/{campaignId}/posts`)
+    pub async fn attach(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("campaigns.attach", input).await
+    }
+
+    /// Take posts out of a campaign (`POST /posts/campaigns/{campaignId}/posts/remove`)
+    pub async fn detach(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("campaigns.detach", input).await
+    }
+
+    /// Campaigns of some posts (`GET /posts/campaigns/by-post`)
+    pub async fn for_posts(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("campaigns.forPosts", input).await
+    }
+
+    /// Get a campaign with its numbers (`GET /posts/campaigns/{id}`)
+    pub async fn get(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("campaigns.get", input).await
+    }
+
+    /// Write a campaign's summary with AI (`POST /posts/campaigns/{id}/insights`)
+    pub async fn insights(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("campaigns.insights", input).await
+    }
+
+    /// List campaigns (`GET /posts/campaigns`)
+    pub async fn list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("campaigns.list", input).await
+    }
+
+    /// Delete a campaign (`DELETE /posts/campaigns/{id}`)
+    pub async fn remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("campaigns.remove", input).await
+    }
+
+    /// Create or update a campaign (`POST /posts/campaigns`)
+    pub async fn save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("campaigns.save", input).await
+    }
+
+    /// Make a public link to a campaign (`POST /posts/campaigns/{id}/share`)
+    pub async fn share(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("campaigns.share", input).await
+    }
+
+    /// Withdraw a campaign's public link (`DELETE /posts/campaigns/{id}/share`)
+    pub async fn unshare(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("campaigns.unshare", input).await
+    }
+}
+
+/// Operations of `channelMove`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct ChannelMove<'a>(&'a Client);
+
+impl ChannelMove<'_> {
+    /// Move channels, with their logins and history, to another workspace you manage (`POST /channels/move`)
+    pub async fn move_(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("channelMove.move", input).await
+    }
+
+    /// The workspaces these channels can move to, and the channels that go with them (`POST /channels/move/options`)
+    pub async fn options(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("channelMove.options", input).await
+    }
+
+    /// Create a workspace you administer, to move channels into (`POST /channels/move/workspace`)
+    pub async fn workspace(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("channelMove.workspace", input).await
     }
 }
 
@@ -770,9 +1800,14 @@ impl Channels<'_> {
         self.0.call("channels.enable", input).await
     }
 
-    /// List the choices of a live settings field (`GET /channels/{channelId}/options`)
+    /// List the choices of the live settings fields (`GET /channels/{channelId}/options`)
     pub async fn field_options(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("channels.fieldOptions", input).await
+    }
+
+    /// List the choices of a live settings field, the form's values in the body (`POST /channels/{channelId}/options`)
+    pub async fn field_options_query(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("channels.fieldOptionsQuery", input).await
     }
 
     /// Get one channel with its platform's rules (`GET /channels/{id}`)
@@ -800,7 +1835,7 @@ impl Channels<'_> {
         self.0.call("channels.remove", input).await
     }
 
-    /// Give a channel a display name of your own (`PATCH /channels/{id}`)
+    /// Rename a channel or set the post settings its posts start with (`PATCH /channels/{id}`)
     pub async fn rename(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("channels.rename", input).await
     }
@@ -808,6 +1843,11 @@ impl Channels<'_> {
     /// Save a channel's own preferences (`PUT /channels/{id}/preferences`)
     pub async fn set_preferences(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("channels.setPreferences", input).await
+    }
+
+    /// Make a channel private to the caller, or release it (`PUT /channels/{id}/private`)
+    pub async fn set_private(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("channels.setPrivate", input).await
     }
 
     /// Replace the credentials of a channel that connects with fields (`PUT /channels/{id}/credentials`)
@@ -820,9 +1860,34 @@ impl Channels<'_> {
 pub struct Clients<'a>(&'a Client);
 
 impl Clients<'_> {
+    /// Move channels and posts to a client, or to none with `clientId: null` (`POST /clients/assign`)
+    pub async fn assign(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("clients.assign", input).await
+    }
+
     /// List clients (`GET /clients`)
     pub async fn list(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("clients.list", input).await
+    }
+
+    /// List members limited to some clients (`GET /clients/members`)
+    pub async fn members_list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("clients.members.list", input).await
+    }
+
+    /// Limit a member to some clients (`PUT /clients/members/{userId}`)
+    pub async fn members_set(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("clients.members.set", input).await
+    }
+
+    /// Delete a client; its channels and posts stay, without a client (`DELETE /clients/{id}`)
+    pub async fn remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("clients.remove", input).await
+    }
+
+    /// Create a client, or rename one with `id` (`POST /clients`)
+    pub async fn save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("clients.save", input).await
     }
 }
 
@@ -875,9 +1940,99 @@ impl Competitors<'_> {
         self.0.call("competitors.add", input).await
     }
 
+    /// One competitor in detail (`GET /competitors/{id}`)
+    pub async fn detail(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("competitors.detail", input).await
+    }
+
     /// List the followed competitors with their numbers (`GET /competitors`)
     pub async fn list(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("competitors.list", input).await
+    }
+
+    /// List networks whose accounts can be followed (`GET /competitors/networks`)
+    pub async fn networks(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("competitors.networks", input).await
+    }
+
+    /// Read a competitor's numbers now (`POST /competitors/{id}/refresh`)
+    pub async fn refresh(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("competitors.refresh", input).await
+    }
+
+    /// Stop following a competitor (`DELETE /competitors/{id}`)
+    pub async fn remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("competitors.remove", input).await
+    }
+
+    /// Star or unstar a competitor (`POST /competitors/{id}/star`)
+    pub async fn star(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("competitors.star", input).await
+    }
+}
+
+/// Operations of `compose`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Compose<'a>(&'a Client);
+
+impl Compose<'_> {
+    /// Get a public page's link card (`GET /posts/link-card`)
+    pub async fn link_card(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("compose.linkCard", input).await
+    }
+
+    /// Check attached media against each channel (`POST /posts/media-problems`)
+    pub async fn media_problems(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("compose.mediaProblems", input).await
+    }
+
+    /// Spread a scheduled post over its channels (`POST /posts/{postId}/stagger`)
+    pub async fn stagger(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("compose.stagger", input).await
+    }
+}
+
+/// Operations of `composePrefs`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct ComposePrefs<'a>(&'a Client);
+
+impl ComposePrefs<'_> {
+    /// List each channel's default post settings (`GET /publishing/channel-defaults`)
+    pub async fn channel_defaults(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("composePrefs.channelDefaults", input).await
+    }
+
+    /// List saved closing posts (`GET /publishing/finishers`)
+    pub async fn finishers(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("composePrefs.finishers", input).await
+    }
+
+    /// Get the caller's composer preferences (`GET /publishing/compose-preferences`)
+    pub async fn get(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("composePrefs.get", input).await
+    }
+
+    /// Delete a closing post (`DELETE /publishing/finishers/{id}`)
+    pub async fn remove_finisher(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("composePrefs.removeFinisher", input).await
+    }
+
+    /// Replace a channel's default post settings (`PUT /publishing/channel-defaults/{channelId}`)
+    pub async fn save_channel_default(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("composePrefs.saveChannelDefault", input).await
+    }
+
+    /// Create or update a closing post (`POST /publishing/finishers`)
+    pub async fn save_finisher(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("composePrefs.saveFinisher", input).await
+    }
+
+    /// Change the caller's composer preferences (`PATCH /publishing/compose-preferences`)
+    pub async fn set(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("composePrefs.set", input).await
+    }
+
+    /// Set how long publish-now waits so it can be undone (`PUT /settings/undo-window`)
+    pub async fn set_undo(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("composePrefs.setUndo", input).await
     }
 }
 
@@ -885,14 +2040,24 @@ impl Competitors<'_> {
 pub struct Connections<'a>(&'a Client);
 
 impl Connections<'_> {
+    /// The workspace's own app for a platform (`GET /channels/own-app/{provider}`)
+    pub async fn client(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("connections.client", input).await
+    }
+
     /// Finish an OAuth connection after the sign-in (`POST /channels/oauth/complete`)
     pub async fn complete(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("connections.complete", input).await
     }
 
-    /// Create a one-hour link that lets someone without an account connect a channel (`POST /channels/invites`)
+    /// Create a link that lets someone without an account connect a channel (`POST /channels/invites`)
     pub async fn invite_link_create(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("connections.inviteLink.create", input).await
+    }
+
+    /// Whether a connect link was used, and the channels it connected (`GET /channels/invites/{id}`)
+    pub async fn invite_link_get(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("connections.inviteLink.get", input).await
     }
 
     /// List the connect links that still work (`GET /channels/invites`)
@@ -910,6 +2075,11 @@ impl Connections<'_> {
         self.0.call("connections.reconnect", input).await
     }
 
+    /// Use the workspace's own app for a platform (`PUT /channels/own-app/{provider}`)
+    pub async fn set_client(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("connections.setClient", input).await
+    }
+
     /// Get the sign-in URL that connects a channel on an OAuth platform (`POST /channels/oauth/start`)
     pub async fn start(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("connections.start", input).await
@@ -921,10 +2091,115 @@ impl Connections<'_> {
     }
 }
 
+/// Operations of `contacts`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Contacts<'a>(&'a Client);
+
+impl Contacts<'_> {
+    /// Add a note to a contact (`POST /inbox/contacts/{id}/notes`)
+    pub async fn add_note(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("contacts.addNote", input).await
+    }
+
+    /// Contacts as CSV (`GET /inbox/contacts/csv`)
+    pub async fn export_csv(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("contacts.exportCsv", input).await
+    }
+
+    /// One contact's profile (`GET /inbox/contacts/{id}`)
+    pub async fn get(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("contacts.get", input).await
+    }
+
+    /// List contacts (`GET /inbox/contacts`)
+    pub async fn list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("contacts.list", input).await
+    }
+
+    /// Create a contact list (`POST /inbox/contact-lists`)
+    pub async fn lists_create(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("contacts.lists.create", input).await
+    }
+
+    /// List contact lists (`GET /inbox/contact-lists`)
+    pub async fn lists_list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("contacts.lists.list", input).await
+    }
+
+    /// Add contacts to a hand-made list, or take them off (`POST /inbox/contact-lists/{id}/members`)
+    pub async fn lists_members(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("contacts.lists.members", input).await
+    }
+
+    /// Refill a list that fills itself (`POST /inbox/contact-lists/{id}/rebuild`)
+    pub async fn lists_rebuild(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("contacts.lists.rebuild", input).await
+    }
+
+    /// Delete a contact list (`DELETE /inbox/contact-lists/{id}`)
+    pub async fn lists_remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("contacts.lists.remove", input).await
+    }
+
+    /// Merge another contact into this one (`POST /inbox/contacts/{id}/merge`)
+    pub async fn merge(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("contacts.merge", input).await
+    }
+
+    /// How many contacts there are (`GET /inbox/contacts/total`)
+    pub async fn total(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("contacts.total", input).await
+    }
+
+    /// Change a contact (`PATCH /inbox/contacts/{id}`)
+    pub async fn update(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("contacts.update", input).await
+    }
+}
+
 /// Operations of `designs`. Each takes the flat input (path, query and body fields together); pass `()` for none.
 pub struct Designs<'a>(&'a Client);
 
 impl Designs<'_> {
+    /// Write carousels with AI and lay them out (`POST /designs/carousel`)
+    pub async fn carousel(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("designs.carousel", input).await
+    }
+
+    /// Fill a template with the brand kit and inputs (`POST /designs/templates/{templateId}/fill`)
+    pub async fn fill(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("designs.fill", input).await
+    }
+
+    /// Read a web page as card material (`POST /designs/from-link`)
+    pub async fn from_link(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("designs.fromLink", input).await
+    }
+
+    /// Read a post on X, Bluesky or Mastodon as card material (`POST /designs/from-post`)
+    pub async fn from_post(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("designs.fromPost", input).await
+    }
+
+    /// Get one design with its document (`GET /designs/{id}`)
+    pub async fn get(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("designs.get", input).await
+    }
+
+    /// List designs (`GET /designs`)
+    pub async fn list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("designs.list", input).await
+    }
+
+    /// Which of these media files no longer exist (`GET /designs/missing-media`)
+    pub async fn missing_media(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("designs.missingMedia", input).await
+    }
+
+    /// Delete a design (`DELETE /designs/{id}`)
+    pub async fn remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("designs.remove", input).await
+    }
+
     /// Render a template into library images (`POST /designs/render`)
     pub async fn render(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("designs.render", input).await
@@ -935,9 +2210,119 @@ impl Designs<'_> {
         self.0.call("designs.renderStatus", input).await
     }
 
+    /// Create or update a design (`POST /designs`)
+    pub async fn save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("designs.save", input).await
+    }
+
     /// List design templates (`GET /designs/templates`)
     pub async fn templates_list(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("designs.templates.list", input).await
+    }
+
+    /// Delete a workspace template (`DELETE /designs/templates/{id}`)
+    pub async fn templates_remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("designs.templates.remove", input).await
+    }
+
+    /// Save a page of a design as a workspace template (`POST /designs/templates`)
+    pub async fn templates_save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("designs.templates.save", input).await
+    }
+}
+
+/// Operations of `destinations`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Destinations<'a>(&'a Client);
+
+impl Destinations<'_> {
+    /// Add a chat destination (`POST /settings/destinations`)
+    pub async fn create(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("destinations.create", input).await
+    }
+
+    /// List the kinds of news a destination can take (`GET /settings/destinations/kinds`)
+    pub async fn kinds(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("destinations.kinds", input).await
+    }
+
+    /// List chat destinations for notifications (`GET /settings/destinations`)
+    pub async fn list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("destinations.list", input).await
+    }
+
+    /// Delete a chat destination (`DELETE /settings/destinations/{id}`)
+    pub async fn remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("destinations.remove", input).await
+    }
+
+    /// Send a test message to a chat destination (`POST /settings/destinations/test`)
+    pub async fn test(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("destinations.test", input).await
+    }
+
+    /// Rename a chat destination, change its kinds or switch it (`PATCH /settings/destinations/{id}`)
+    pub async fn update(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("destinations.update", input).await
+    }
+}
+
+/// Operations of `developers`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Developers<'a>(&'a Client);
+
+impl Developers<'_> {
+    /// API facts: base URL, scopes and app events (`GET /settings/developers`)
+    pub async fn info(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("developers.info", input).await
+    }
+}
+
+/// Operations of `drips`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Drips<'a>(&'a Client);
+
+impl Drips<'_> {
+    /// Schedule a drip run's posts (`POST /publishing/drips/runs/{id}/approve`)
+    pub async fn approve(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("drips.approve", input).await
+    }
+
+    /// Discard a drip run (`POST /publishing/drips/runs/{id}/discard`)
+    pub async fn discard(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("drips.discard", input).await
+    }
+
+    /// Edit a drip run in review (`PUT /publishing/drips/runs/{id}`)
+    pub async fn edit_run(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("drips.editRun", input).await
+    }
+
+    /// Delete a drip template (`DELETE /publishing/drips/templates/{id}`)
+    pub async fn remove_template(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("drips.removeTemplate", input).await
+    }
+
+    /// List drip runs (`GET /publishing/drips/runs`)
+    pub async fn runs(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("drips.runs", input).await
+    }
+
+    /// Create or update a drip template (`POST /publishing/drips/templates`)
+    pub async fn save_template(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("drips.saveTemplate", input).await
+    }
+
+    /// Preview the dates a drip template gives (`POST /publishing/drips/shape`)
+    pub async fn shape(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("drips.shape", input).await
+    }
+
+    /// Start a drip from a page (`POST /publishing/drips/runs`)
+    pub async fn start(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("drips.start", input).await
+    }
+
+    /// List drip templates (`GET /publishing/drips/templates`)
+    pub async fn templates(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("drips.templates", input).await
     }
 }
 
@@ -1026,6 +2411,56 @@ impl Embed<'_> {
     }
 }
 
+/// Operations of `evergreen`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Evergreen<'a>(&'a Client);
+
+impl Evergreen<'_> {
+    /// List which channels fill empty slots from the pool (`GET /publishing/evergreen/fills`)
+    pub async fn fills(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("evergreen.fills", input).await
+    }
+
+    /// List the evergreen pool (`GET /publishing/evergreen`)
+    pub async fn list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("evergreen.list", input).await
+    }
+
+    /// Mark a post evergreen (`PUT /publishing/evergreen/{postId}`)
+    pub async fn mark(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("evergreen.mark", input).await
+    }
+
+    /// Suggest the evergreen post for a slot (`GET /publishing/evergreen/proposal`)
+    pub async fn propose(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("evergreen.propose", input).await
+    }
+
+    /// Schedule a fresh copy of an evergreen post (`POST /publishing/evergreen/{postId}/recycle`)
+    pub async fn recycle(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("evergreen.recycle", input).await
+    }
+
+    /// Turn evergreen slot filling on or off for a channel (`PUT /publishing/evergreen/fills/{channelId}`)
+    pub async fn set_fill(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("evergreen.setFill", input).await
+    }
+
+    /// Take a post out of the evergreen pool (`DELETE /publishing/evergreen/{postId}`)
+    pub async fn unmark(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("evergreen.unmark", input).await
+    }
+
+    /// What will probably go out between two dates (`GET /publishing/upcoming`)
+    pub async fn upcoming(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("evergreen.upcoming", input).await
+    }
+
+    /// Change one evergreen post's limits (`PATCH /publishing/evergreen/{postId}`)
+    pub async fn update(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("evergreen.update", input).await
+    }
+}
+
 /// Operations of `feeds`. Each takes the flat input (path, query and body fields together); pass `()` for none.
 pub struct Feeds<'a>(&'a Client);
 
@@ -1033,6 +2468,21 @@ impl Feeds<'_> {
     /// List the articles a feed has listed (`GET /feeds/{id}/articles`)
     pub async fn articles(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("feeds.articles", input).await
+    }
+
+    /// Post a feed's newest items now (`POST /feeds/{id}/backlog`)
+    pub async fn backlog(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("feeds.backlog", input).await
+    }
+
+    /// Find the feeds a site announces (`GET /feeds/discover`)
+    pub async fn discover(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("feeds.discover", input).await
+    }
+
+    /// Create feeds from an OPML file (`POST /feeds/opml`)
+    pub async fn import_opml(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("feeds.importOpml", input).await
     }
 
     /// List feeds (`GET /feeds`)
@@ -1050,14 +2500,89 @@ impl Feeds<'_> {
         self.0.call("feeds.remove", input).await
     }
 
+    /// Forget articles a feed listed (`POST /feeds/{id}/articles/remove`)
+    pub async fn remove_articles(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("feeds.removeArticles", input).await
+    }
+
     /// Create or update a feed that turns new items into posts (`POST /feeds`)
     pub async fn save(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("feeds.save", input).await
     }
 
+    /// Turn picked articles into posts or list items (`POST /feeds/{id}/articles/schedule`)
+    pub async fn schedule_articles(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("feeds.scheduleArticles", input).await
+    }
+
     /// Read a feed now (`POST /feeds/{id}/sync`)
     pub async fn sync(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("feeds.sync", input).await
+    }
+}
+
+/// Operations of `flags`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Flags<'a>(&'a Client);
+
+impl Flags<'_> {
+    /// Get the feature flags on for this workspace (`GET /me/flags`)
+    pub async fn get(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("flags.get", input).await
+    }
+}
+
+/// Operations of `ga`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Ga<'a>(&'a Client);
+
+impl Ga<'_> {
+    /// Disconnect Google Analytics (`DELETE /settings/google-analytics`)
+    pub async fn disconnect(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("ga.disconnect", input).await
+    }
+
+    /// List the Google Analytics properties the connected account can read (`GET /settings/google-analytics/properties`)
+    pub async fn properties(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("ga.properties", input).await
+    }
+
+    /// Pick the Google Analytics property reports read (`PUT /settings/google-analytics/property`)
+    pub async fn select(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("ga.select", input).await
+    }
+
+    /// Whether Google Analytics is connected, and to which property (`GET /analytics/google-analytics`)
+    pub async fn status(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("ga.status", input).await
+    }
+}
+
+/// Operations of `handoff`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Handoff<'a>(&'a Client);
+
+impl Handoff<'_> {
+    /// List Reminder channels and who is asked to post (`GET /channels/reminders`)
+    pub async fn channels(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("handoff.channels", input).await
+    }
+
+    /// Set who is asked to post for a Reminder channel (`PUT /channels/reminders/{channelId}`)
+    pub async fn set_recipients(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("handoff.setRecipients", input).await
+    }
+
+    /// Where a post's Reminder hand-offs stand (`GET /posts/{postId}/reminders`)
+    pub async fn status(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("handoff.status", input).await
+    }
+}
+
+/// Operations of `home`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Home<'a>(&'a Client);
+
+impl Home<'_> {
+    /// Count the workspace's members and open invitations (`GET /members/count`)
+    pub async fn team(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("home.team", input).await
     }
 }
 
@@ -1070,9 +2595,39 @@ impl Ideas<'_> {
         self.0.call("ideas.create", input).await
     }
 
+    /// Delete an idea group (`DELETE /ideas/groups/{id}`)
+    pub async fn group_remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("ideas.groupRemove", input).await
+    }
+
+    /// Create or rename an idea group (`POST /ideas/groups`)
+    pub async fn group_save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("ideas.groupSave", input).await
+    }
+
+    /// List idea groups (`GET /ideas/groups`)
+    pub async fn groups(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("ideas.groups", input).await
+    }
+
     /// List the ideas library (`GET /ideas`)
     pub async fn list(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("ideas.list", input).await
+    }
+
+    /// Delete an idea (`DELETE /ideas/{id}`)
+    pub async fn remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("ideas.remove", input).await
+    }
+
+    /// Change an idea (`PATCH /ideas/{id}`)
+    pub async fn update(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("ideas.update", input).await
+    }
+
+    /// Mark an idea used or unused (`POST /ideas/{id}/use`)
+    pub async fn use_(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("ideas.use", input).await
     }
 }
 
@@ -1090,6 +2645,21 @@ impl Inbox<'_> {
         self.0.call("inbox.assign", input).await
     }
 
+    /// Assign many conversations (`POST /inbox/assign/batch`)
+    pub async fn assign_many(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inbox.assignMany", input).await
+    }
+
+    /// The channels the inbox reads (`GET /inbox/channels`)
+    pub async fn channels(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inbox.channels", input).await
+    }
+
+    /// Ids of the conversations under one of our posts (`GET /inbox/posts/{postId}/ids`)
+    pub async fn ids_under_post(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inbox.idsUnderPost", input).await
+    }
+
     /// Put a label on conversations, or take it off (`POST /inbox/labels/apply`)
     pub async fn label_many(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("inbox.labelMany", input).await
@@ -1098,6 +2668,21 @@ impl Inbox<'_> {
     /// List the inbox labels, with how many conversations each holds (`GET /inbox/labels`)
     pub async fn labels_list(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("inbox.labels.list", input).await
+    }
+
+    /// Delete a label (`DELETE /inbox/labels/{id}`)
+    pub async fn labels_remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inbox.labels.remove", input).await
+    }
+
+    /// Create a label, or with `id` change one (`POST /inbox/labels`)
+    pub async fn labels_save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inbox.labels.save", input).await
+    }
+
+    /// Conversations labelled since a date, per label (`GET /inbox/labels/volume`)
+    pub async fn labels_volume(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inbox.labels.volume", input).await
     }
 
     /// List inbox conversations, latest activity first (`GET /inbox`)
@@ -1110,6 +2695,21 @@ impl Inbox<'_> {
         self.0.call("inbox.moderate", input).await
     }
 
+    /// Add an internal note to a conversation (`POST /inbox/{conversationId}/notes`)
+    pub async fn notes_add(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inbox.notes.add", input).await
+    }
+
+    /// Delete an internal note (`DELETE /inbox/notes/{id}`)
+    pub async fn notes_remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inbox.notes.remove", input).await
+    }
+
+    /// Our published posts that have conversations (`GET /inbox/posts`)
+    pub async fn posts(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inbox.posts", input).await
+    }
+
     /// Reply to the person's latest message, as the channel: in public, as a private message, or as the answer to a review (`POST /inbox/{id}/reply`)
     pub async fn reply(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("inbox.reply", input).await
@@ -1120,14 +2720,54 @@ impl Inbox<'_> {
         self.0.call("inbox.reviews", input).await
     }
 
+    /// Bookmark or unbookmark conversations (`POST /inbox/bookmarks`)
+    pub async fn save_many(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inbox.saveMany", input).await
+    }
+
+    /// A saved reply filled for a conversation (`GET /inbox/saved-replies/{id}/fill`)
+    pub async fn saved_replies_fill(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inbox.savedReplies.fill", input).await
+    }
+
     /// List the workspace's saved replies (`GET /inbox/saved-replies`)
     pub async fn saved_replies_list(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("inbox.savedReplies.list", input).await
     }
 
+    /// Delete a saved reply (`DELETE /inbox/saved-replies/{id}`)
+    pub async fn saved_replies_remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inbox.savedReplies.remove", input).await
+    }
+
+    /// Create a saved reply, or with `id` change one (`POST /inbox/saved-replies`)
+    pub async fn saved_replies_save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inbox.savedReplies.save", input).await
+    }
+
+    /// Open or change a conversation's case (`PATCH /inbox/{id}/case`)
+    pub async fn set_case(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inbox.setCase", input).await
+    }
+
+    /// Mark conversations read or unread (`POST /inbox/read`)
+    pub async fn set_read(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inbox.setRead", input).await
+    }
+
     /// Mark conversations done, reopen them, or snooze them until a time (`POST /inbox/state`)
     pub async fn set_state(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("inbox.setState", input).await
+    }
+
+    /// Mark many conversations done, open or snoozed (`POST /inbox/state/batch`)
+    pub async fn set_state_many(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inbox.setStateMany", input).await
+    }
+
+    /// Draft a reply to a conversation with AI (`POST /inbox/{id}/draft`)
+    pub async fn suggest(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inbox.suggest", input).await
     }
 
     /// One conversation with its messages (`GET /inbox/{id}`)
@@ -1140,9 +2780,109 @@ impl Inbox<'_> {
 pub struct InboxIntel<'a>(&'a Client);
 
 impl InboxIntel<'_> {
+    /// What the AI answered or handed over on its own (`GET /inbox/auto-log`)
+    pub async fn auto_log(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inboxIntel.autoLog", input).await
+    }
+
+    /// The inbox's last day in numbers (`GET /inbox/briefing`)
+    pub async fn briefing(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inboxIntel.briefing", input).await
+    }
+
+    /// Rework a typed reply with AI (`POST /inbox/{id}/draft/edit`)
+    pub async fn edit_draft(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inboxIntel.editDraft", input).await
+    }
+
+    /// Business hours, per channel (`GET /settings/inbox/hours`)
+    pub async fn hours_list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inboxIntel.hours.list", input).await
+    }
+
+    /// Remove a channel's business hours (`DELETE /settings/inbox/hours/{channelId}`)
+    pub async fn hours_remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inboxIntel.hours.remove", input).await
+    }
+
+    /// Set a channel's business hours (`PUT /settings/inbox/hours/{channelId}`)
+    pub async fn hours_save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inboxIntel.hours.save", input).await
+    }
+
+    /// What is known about a conversation (`GET /inbox/{id}/insights`)
+    pub async fn insights(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inboxIntel.insights", input).await
+    }
+
+    /// Inbox routing rules, in order (`GET /settings/inbox/routing`)
+    pub async fn routing_list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inboxIntel.routing.list", input).await
+    }
+
+    /// Replace the inbox routing rules (`PUT /settings/inbox/routing`)
+    pub async fn routing_save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inboxIntel.routing.save", input).await
+    }
+
+    /// Correct the reading of a message (`PATCH /inbox/{id}/messages/{messageId}/signal`)
+    pub async fn set_signal(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inboxIntel.setSignal", input).await
+    }
+
+    /// The inbox's settings (`GET /settings/inbox`)
+    pub async fn settings_get(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inboxIntel.settings.get", input).await
+    }
+
+    /// Change the inbox's settings (`PUT /settings/inbox`)
+    pub async fn settings_save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inboxIntel.settings.save", input).await
+    }
+
     /// Inbox numbers: volume, reply times, SLA breaches, sentiment, comment score (`GET /analytics/inbox`)
     pub async fn stats(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("inboxIntel.stats", input).await
+    }
+
+    /// Inbox numbers as CSV (`GET /inbox/stats/csv`)
+    pub async fn stats_csv(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inboxIntel.statsCsv", input).await
+    }
+
+    /// Suggest a reply in the workspace's voice, from its knowledge base (`POST /inbox/{id}/suggest`)
+    pub async fn suggest(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inboxIntel.suggest", input).await
+    }
+
+    /// Summarise a long conversation (`POST /inbox/{id}/summary`)
+    pub async fn summary(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inboxIntel.summary", input).await
+    }
+
+    /// Inbox teams and their members (`GET /settings/inbox/teams`)
+    pub async fn teams_list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inboxIntel.teams.list", input).await
+    }
+
+    /// Delete an inbox team (`DELETE /settings/inbox/teams/{id}`)
+    pub async fn teams_remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inboxIntel.teams.remove", input).await
+    }
+
+    /// Create a team, or with `id` change one (`POST /settings/inbox/teams`)
+    pub async fn teams_save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inboxIntel.teams.save", input).await
+    }
+
+    /// Group a period's comments into topics (`POST /inbox/themes`)
+    pub async fn themes(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inboxIntel.themes", input).await
+    }
+
+    /// Translate one incoming message (`POST /inbox/{id}/messages/{messageId}/translate`)
+    pub async fn translate(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("inboxIntel.translate", input).await
     }
 }
 
@@ -1161,6 +2901,61 @@ impl Info<'_> {
     }
 }
 
+/// Operations of `knowledge`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Knowledge<'a>(&'a Client);
+
+impl Knowledge<'_> {
+    /// Add a question and answer (`POST /settings/knowledge/faqs`)
+    pub async fn add_faq(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("knowledge.addFaq", input).await
+    }
+
+    /// Add a TXT, MD or DOCX file (`POST /settings/knowledge/files`)
+    pub async fn add_file(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("knowledge.addFile", input).await
+    }
+
+    /// Add a guidance or escalation rule (`POST /settings/knowledge/rules`)
+    pub async fn add_rule(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("knowledge.addRule", input).await
+    }
+
+    /// Add a web page, read now and every week (`POST /settings/knowledge/sites`)
+    pub async fn add_site(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("knowledge.addSite", input).await
+    }
+
+    /// Try the knowledge base on a question (`GET /settings/knowledge/ask`)
+    pub async fn ask(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("knowledge.ask", input).await
+    }
+
+    /// Get one knowledge entry with its text (`GET /settings/knowledge/{id}`)
+    pub async fn get(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("knowledge.get", input).await
+    }
+
+    /// List the AI knowledge base (`GET /settings/knowledge`)
+    pub async fn list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("knowledge.list", input).await
+    }
+
+    /// Read a website entry again (`POST /settings/knowledge/{id}/refresh`)
+    pub async fn refresh(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("knowledge.refresh", input).await
+    }
+
+    /// Delete a knowledge entry (`DELETE /settings/knowledge/{id}`)
+    pub async fn remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("knowledge.remove", input).await
+    }
+
+    /// Rewrite a question or rule (`PATCH /settings/knowledge/{id}`)
+    pub async fn update(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("knowledge.update", input).await
+    }
+}
+
 /// Operations of `limits`. Each takes the flat input (path, query and body fields together); pass `()` for none.
 pub struct Limits<'a>(&'a Client);
 
@@ -1175,6 +2970,16 @@ impl Limits<'_> {
 pub struct Links<'a>(&'a Client);
 
 impl Links<'_> {
+    /// Claim a custom short-link domain (`POST /links/domains`)
+    pub async fn add_domain(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("links.addDomain", input).await
+    }
+
+    /// Connect a shortener account (`POST /links/shorteners`)
+    pub async fn connect_shortener(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("links.connectShortener", input).await
+    }
+
     /// Create a short link that is not tied to a post (`POST /links`)
     pub async fn create(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("links.create", input).await
@@ -1190,9 +2995,214 @@ impl Links<'_> {
         self.0.call("links.remove", input).await
     }
 
+    /// Remove a custom short-link domain or its claim (`DELETE /links/domains/{host}`)
+    pub async fn remove_domain(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("links.removeDomain", input).await
+    }
+
+    /// Disconnect a shortener (`DELETE /links/shorteners/{id}`)
+    pub async fn remove_shortener(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("links.removeShortener", input).await
+    }
+
+    /// Choose the shortener one channel's links go through (`PUT /links/channels/{channelId}/shortener`)
+    pub async fn set_channel_shortener(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("links.setChannelShortener", input).await
+    }
+
+    /// Set or clear one channel's UTM template (`PUT /links/channels/{channelId}/utm`)
+    pub async fn set_channel_utm(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("links.setChannelUtm", input).await
+    }
+
+    /// Link settings: shortening, UTM templates, shorteners and custom domains (`GET /links/settings`)
+    pub async fn settings(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("links.settings", input).await
+    }
+
+    /// List the branded domains a shortener token can use (`POST /links/shorteners/domains`)
+    pub async fn shortener_domains(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("links.shortenerDomains", input).await
+    }
+
+    /// List connected shorteners (Bitly, Rebrandly, Dub, Short.io) (`GET /links/shorteners`)
+    pub async fn shorteners(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("links.shorteners", input).await
+    }
+
     /// Clicks per day and referrer, for one link or all of them (`GET /links/stats`)
     pub async fn stats(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("links.stats", input).await
+    }
+
+    /// Change the workspace's link settings (`PATCH /links/settings`)
+    pub async fn update_settings(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("links.updateSettings", input).await
+    }
+
+    /// Verify a claimed domain by its DNS records (`POST /links/domains/{host}/verify`)
+    pub async fn verify_domain(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("links.verifyDomain", input).await
+    }
+}
+
+/// Operations of `listening`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Listening<'a>(&'a Client);
+
+impl Listening<'_> {
+    /// Reply to, like or repost a hit (`POST /listening/hits/{id}/act`)
+    pub async fn act_hit(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("listening.actHit", input).await
+    }
+
+    /// Reply to, like, repost or skip a watched post (`POST /listening/feed/{id}/act`)
+    pub async fn act_post(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("listening.actPost", input).await
+    }
+
+    /// Add an account to a watch list (`POST /listening/lists/{listId}/accounts`)
+    pub async fn add_account(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("listening.addAccount", input).await
+    }
+
+    /// Draft a reply to a hit (`POST /listening/hits/{id}/draft`)
+    pub async fn draft_hit(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("listening.draftHit", input).await
+    }
+
+    /// Draft a reply to a watched post (`POST /listening/feed/{id}/draft`)
+    pub async fn draft_post(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("listening.draftPost", input).await
+    }
+
+    /// The engagement feed (`GET /listening/feed`)
+    pub async fn feed(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("listening.feed", input).await
+    }
+
+    /// Move a hit to the inbox (`POST /listening/hits/{id}/inbox`)
+    pub async fn hit_to_inbox(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("listening.hitToInbox", input).await
+    }
+
+    /// List listening hits (`GET /listening/hits`)
+    pub async fn hits(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("listening.hits", input).await
+    }
+
+    /// List watch lists (`GET /listening/lists`)
+    pub async fn lists(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("listening.lists", input).await
+    }
+
+    /// List the networks listening can search (`GET /listening/networks`)
+    pub async fn networks(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("listening.networks", input).await
+    }
+
+    /// List saved listening searches (`GET /listening/queries`)
+    pub async fn queries(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("listening.queries", input).await
+    }
+
+    /// Refresh the engagement feed (`POST /listening/feed/refresh`)
+    pub async fn refresh_feed(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("listening.refreshFeed", input).await
+    }
+
+    /// Remove an account from its watch list (`DELETE /listening/accounts/{id}`)
+    pub async fn remove_account(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("listening.removeAccount", input).await
+    }
+
+    /// Delete a watch list (`DELETE /listening/lists/{id}`)
+    pub async fn remove_list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("listening.removeList", input).await
+    }
+
+    /// Delete a saved search (`DELETE /listening/queries/{id}`)
+    pub async fn remove_query(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("listening.removeQuery", input).await
+    }
+
+    /// Run a saved search now (`POST /listening/queries/{id}/run`)
+    pub async fn run_query(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("listening.runQuery", input).await
+    }
+
+    /// Create or update a watch list (`POST /listening/lists`)
+    pub async fn save_list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("listening.saveList", input).await
+    }
+
+    /// Create or update a saved listening search (`POST /listening/queries`)
+    pub async fn save_query(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("listening.saveQuery", input).await
+    }
+
+    /// Mark a watched account as key (`PATCH /listening/accounts/{id}`)
+    pub async fn set_account(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("listening.setAccount", input).await
+    }
+
+    /// Set the state of hits (`POST /listening/hits/state`)
+    pub async fn set_hit_state(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("listening.setHitState", input).await
+    }
+
+    /// Mention volume per day (`GET /listening/volume`)
+    pub async fn volume(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("listening.volume", input).await
+    }
+}
+
+/// Operations of `lists`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Lists<'a>(&'a Client);
+
+impl Lists<'_> {
+    /// Add posts to a content list (`POST /publishing/lists/{id}/items`)
+    pub async fn add_items(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("lists.addItems", input).await
+    }
+
+    /// Export a content list as CSV (`GET /publishing/lists/{id}/export`)
+    pub async fn export_csv(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("lists.exportCsv", input).await
+    }
+
+    /// List a content list's items (`GET /publishing/lists/{id}/items`)
+    pub async fn items(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("lists.items", input).await
+    }
+
+    /// List content lists (`GET /publishing/lists`)
+    pub async fn list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("lists.list", input).await
+    }
+
+    /// Delete a content list and its items (`DELETE /publishing/lists/{id}`)
+    pub async fn remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("lists.remove", input).await
+    }
+
+    /// Delete one item of a content list (`DELETE /publishing/lists/items/{itemId}`)
+    pub async fn remove_item(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("lists.removeItem", input).await
+    }
+
+    /// Reorder a content list (`PUT /publishing/lists/{id}/order`)
+    pub async fn reorder(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("lists.reorder", input).await
+    }
+
+    /// Create or update a content list (`POST /publishing/lists`)
+    pub async fn save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("lists.save", input).await
+    }
+
+    /// Change one item of a content list (`PATCH /publishing/lists/items/{itemId}`)
+    pub async fn update_item(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("lists.updateItem", input).await
     }
 }
 
@@ -1234,12 +3244,22 @@ impl Media<'_> {
     pub async fn update(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("media.update", input).await
     }
+
+    /// Storage used and allowed (`GET /media/storage`)
+    pub async fn usage(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("media.usage", input).await
+    }
 }
 
 /// Operations of `mediaJobs`. Each takes the flat input (path, query and body fields together); pass `()` for none.
 pub struct MediaJobs<'a>(&'a Client);
 
 impl MediaJobs<'_> {
+    /// Files with work under way or failed (`GET /media/processing`)
+    pub async fn active(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("mediaJobs.active", input).await
+    }
+
     /// Convert a file to fit a platform's media limits (`POST /media/{id}/adjust`)
     pub async fn adjust(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("mediaJobs.adjust", input).await
@@ -1270,6 +3290,11 @@ impl MediaJobs<'_> {
         self.0.call("mediaJobs.job", input).await
     }
 
+    /// List the newest editing jobs (`GET /media/jobs`)
+    pub async fn jobs(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("mediaJobs.jobs", input).await
+    }
+
     /// Choose a video's preview picture (`POST /media/{id}/thumbnail`)
     pub async fn set_thumbnail(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("mediaJobs.setThumbnail", input).await
@@ -1295,9 +3320,19 @@ impl MediaOrganise<'_> {
         self.0.call("mediaOrganise.files.move", input).await
     }
 
+    /// Star a file, or set its note, caption, credit, source or expiry (`PATCH /media/{id}/meta`)
+    pub async fn files_set_meta(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("mediaOrganise.files.setMeta", input).await
+    }
+
     /// List what uses a media file (`GET /media/{id}/usage`)
     pub async fn files_used_by(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("mediaOrganise.files.usedBy", input).await
+    }
+
+    /// Copy a folder to another client (`POST /media/folders/{id}/clone`)
+    pub async fn folders_clone(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("mediaOrganise.folders.clone", input).await
     }
 
     /// Create a media folder (`POST /media/folders`)
@@ -1341,10 +3376,35 @@ impl MediaOrganise<'_> {
     }
 }
 
+/// Operations of `mediaSubmit`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct MediaSubmit<'a>(&'a Client);
+
+impl MediaSubmit<'_> {
+    /// Make an upload link for contributors (`POST /media/submit-links`)
+    pub async fn create(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("mediaSubmit.create", input).await
+    }
+
+    /// List upload links for contributors (`GET /media/submit-links`)
+    pub async fn list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("mediaSubmit.list", input).await
+    }
+
+    /// Switch off an upload link (`DELETE /media/submit-links/{id}`)
+    pub async fn revoke(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("mediaSubmit.revoke", input).await
+    }
+}
+
 /// Operations of `members`. Each takes the flat input (path, query and body fields together); pass `()` for none.
 pub struct Members<'a>(&'a Client);
 
 impl Members<'_> {
+    /// Short handles for members without a name (`GET /members/handles`)
+    pub async fn handles(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("members.handles", input).await
+    }
+
     /// List the workspace's members (`GET /members`)
     pub async fn list(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("members.list", input).await
@@ -1375,9 +3435,34 @@ impl Notifications<'_> {
         self.0.call("notifications.feed", input).await
     }
 
+    /// Get the caller's email alerts (`GET /notifications/alerts`)
+    pub async fn get(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("notifications.get", input).await
+    }
+
     /// Mark every notification as read (`POST /notifications/read`)
     pub async fn mark_read(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("notifications.markRead", input).await
+    }
+
+    /// Get the caller's notification matrix (`GET /notifications/matrix`)
+    pub async fn matrix(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("notifications.matrix", input).await
+    }
+
+    /// Switch one email alert for the caller (`PUT /notifications/alerts/{kind}`)
+    pub async fn set_alert(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("notifications.setAlert", input).await
+    }
+
+    /// Set one row of the caller's notification matrix (`PUT /notifications/matrix/{kind}`)
+    pub async fn set_route(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("notifications.setRoute", input).await
+    }
+
+    /// Count the caller's unread notifications (`GET /notifications/unread`)
+    pub async fn unread(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("notifications.unread", input).await
     }
 }
 
@@ -1398,6 +3483,66 @@ impl Pause<'_> {
     /// Resume publishing, and say what happens to posts whose time passed (`POST /publishing/resume`)
     pub async fn resume(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("pause.resume", input).await
+    }
+}
+
+/// Operations of `planning`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Planning<'a>(&'a Client);
+
+impl Planning<'_> {
+    /// Subscribe to an external calendar (iCal) (`POST /publishing/calendars`)
+    pub async fn calendar_add(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("planning.calendarAdd", input).await
+    }
+
+    /// Fetch a calendar again now (`POST /publishing/calendars/{id}/refresh`)
+    pub async fn calendar_refresh(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("planning.calendarRefresh", input).await
+    }
+
+    /// Unsubscribe from a calendar (`DELETE /publishing/calendars/{id}`)
+    pub async fn calendar_remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("planning.calendarRemove", input).await
+    }
+
+    /// Rename, recolour or hide a calendar (`PATCH /publishing/calendars/{id}`)
+    pub async fn calendar_update(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("planning.calendarUpdate", input).await
+    }
+
+    /// List subscribed external calendars (`GET /publishing/calendars`)
+    pub async fn calendars(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("planning.calendars", input).await
+    }
+
+    /// Calendar events besides posts (`GET /publishing/calendar`)
+    pub async fn events(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("planning.events", input).await
+    }
+
+    /// Holiday countries shown on the calendar (`GET /publishing/holidays`)
+    pub async fn holidays(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("planning.holidays", input).await
+    }
+
+    /// Choose holiday countries (`PUT /publishing/holidays`)
+    pub async fn holidays_set(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("planning.holidaysSet", input).await
+    }
+
+    /// Which media files posts already use (`GET /media/used`)
+    pub async fn media_used(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("planning.mediaUsed", input).await
+    }
+
+    /// Delete a calendar note (`DELETE /publishing/notes/{id}`)
+    pub async fn note_remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("planning.noteRemove", input).await
+    }
+
+    /// Create or update a calendar note (`POST /publishing/notes`)
+    pub async fn note_save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("planning.noteSave", input).await
     }
 }
 
@@ -1451,6 +3596,16 @@ impl PostNotes<'_> {
     }
 }
 
+/// Operations of `postRepost`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct PostRepost<'a>(&'a Client);
+
+impl PostRepost<'_> {
+    /// Post a published Instagram reel again with a new cover (`POST /posts/{id}/targets/{targetId}/repost`)
+    pub async fn repost(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("postRepost.repost", input).await
+    }
+}
+
 /// Operations of `postRules`. Each takes the flat input (path, query and body fields together); pass `()` for none.
 pub struct PostRules<'a>(&'a Client);
 
@@ -1458,6 +3613,21 @@ impl PostRules<'_> {
     /// Get the workspace's post rules and custom fields (`GET /posts/rules`)
     pub async fn get(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("postRules.get", input).await
+    }
+
+    /// Delete a custom post field (`DELETE /settings/post-fields/{id}`)
+    pub async fn remove_field(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("postRules.removeField", input).await
+    }
+
+    /// Set the workspace's post rules (`PUT /settings/post-rules`)
+    pub async fn save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("postRules.save", input).await
+    }
+
+    /// Create or update a custom post field (`POST /settings/post-fields`)
+    pub async fn save_field(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("postRules.saveField", input).await
     }
 
     /// Set the custom fields of a post (`PUT /posts/{postId}/fields`)
@@ -1484,12 +3654,22 @@ impl PostTags<'_> {
     pub async fn add(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("postTags.add", input).await
     }
+
+    /// Take a tag off many posts, whatever their status (`POST /tags/{tagId}/posts/remove`)
+    pub async fn remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("postTags.remove", input).await
+    }
 }
 
 /// Operations of `posts`. Each takes the flat input (path, query and body fields together); pass `()` for none.
 pub struct Posts<'a>(&'a Client);
 
 impl Posts<'_> {
+    /// The publish attempts of one channel of a post (`GET /posts/{id}/targets/{targetId}/attempts`)
+    pub async fn attempts(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("posts.attempts", input).await
+    }
+
     /// Create or update up to 100 posts in one call (`POST /posts/bulk`)
     pub async fn bulk(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("posts.bulk", input).await
@@ -1525,6 +3705,11 @@ impl Posts<'_> {
         self.0.call("posts.patch", input).await
     }
 
+    /// How each channel will show a post (`GET /posts/{id}/preview`)
+    pub async fn preview(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("posts.preview", input).await
+    }
+
     /// Move a post to the trash, or remove it from some of its channels (`DELETE /posts/{id}`)
     pub async fn remove(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("posts.remove", input).await
@@ -1553,6 +3738,31 @@ impl Posts<'_> {
     /// Check a post against each channel's rules without saving it (`POST /posts/validate`)
     pub async fn validate(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("posts.validate", input).await
+    }
+}
+
+/// Operations of `preferences`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Preferences<'a>(&'a Client);
+
+impl Preferences<'_> {
+    /// Get the caller's own display and quiet-hour choices (`GET /notifications/preferences`)
+    pub async fn get(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("preferences.get", input).await
+    }
+
+    /// Set the caller's own timezone and clock (`PUT /notifications/preferences/display`)
+    pub async fn set(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("preferences.set", input).await
+    }
+
+    /// Set the caller's interface language (`PUT /notifications/preferences/language`)
+    pub async fn set_language(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("preferences.setLanguage", input).await
+    }
+
+    /// Set the caller's quiet hours and mail switch (`PUT /notifications/preferences/quiet-hours`)
+    pub async fn set_notify(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("preferences.setNotify", input).await
     }
 }
 
@@ -1614,6 +3824,11 @@ impl Queue<'_> {
     pub async fn status(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("queue.status", input).await
     }
+
+    /// Time zones of the channels' queues (`GET /slots/zones`)
+    pub async fn zones(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("queue.zones", input).await
+    }
 }
 
 /// Operations of `recurring`. Each takes the flat input (path, query and body fields together); pass `()` for none.
@@ -1628,6 +3843,11 @@ impl Recurring<'_> {
     /// List recurring series (`GET /posts/series`)
     pub async fn list(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("recurring.list", input).await
+    }
+
+    /// Preview the next occurrences of each series (`GET /posts/series/next`)
+    pub async fn next(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("recurring.next", input).await
     }
 
     /// Skip the next occurrence, end a series, or delete it (`DELETE /posts/series/{id}`)
@@ -1645,6 +3865,31 @@ impl Recurring<'_> {
 pub struct Reports<'a>(&'a Client);
 
 impl Reports<'_> {
+    /// Get a report's layout as blocks (`GET /reports/{id}/blocks`)
+    pub async fn blocks_of(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("reports.blocksOf", input).await
+    }
+
+    /// Make a PPTX or XLSX of a run (`POST /reports/runs/{runId}/files`)
+    pub async fn file_make(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("reports.fileMake", input).await
+    }
+
+    /// Delete a generated report file (`DELETE /reports/files/{id}`)
+    pub async fn file_remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("reports.fileRemove", input).await
+    }
+
+    /// List generated report files (`GET /reports/files`)
+    pub async fn files(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("reports.files", input).await
+    }
+
+    /// Draft a report layout from a sentence (`POST /reports/layout-from-prompt`)
+    pub async fn from_prompt(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("reports.fromPrompt", input).await
+    }
+
     /// Generate a report now (`POST /reports/{id}/generate`)
     pub async fn generate(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("reports.generate", input).await
@@ -1655,9 +3900,69 @@ impl Reports<'_> {
         self.0.call("reports.list", input).await
     }
 
+    /// Delete a report (`DELETE /reports/{id}`)
+    pub async fn remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("reports.remove", input).await
+    }
+
+    /// Withdraw a run's public link (`DELETE /reports/runs/{runId}/share`)
+    pub async fn revoke(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("reports.revoke", input).await
+    }
+
     /// List generated reports, newest first (`GET /reports/runs`)
     pub async fn runs(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("reports.runs", input).await
+    }
+
+    /// Create or update a report (`POST /reports`)
+    pub async fn save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("reports.save", input).await
+    }
+
+    /// Make a public link to a run (`POST /reports/runs/{runId}/share`)
+    pub async fn share(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("reports.share", input).await
+    }
+
+    /// Draft the takeaways of a report (`POST /reports/{id}/summary`)
+    pub async fn summarise(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("reports.summarise", input).await
+    }
+
+    /// Delete a saved template (`DELETE /reports/templates/{id}`)
+    pub async fn template_remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("reports.templateRemove", input).await
+    }
+
+    /// Save a layout as a template (`POST /reports/templates`)
+    pub async fn template_save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("reports.templateSave", input).await
+    }
+
+    /// List report templates (`GET /reports/templates`)
+    pub async fn templates(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("reports.templates", input).await
+    }
+
+    /// Mail the report to yourself (`POST /reports/{id}/test-send`)
+    pub async fn test_send(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("reports.testSend", input).await
+    }
+}
+
+/// Operations of `research`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Research<'a>(&'a Client);
+
+impl Research<'_> {
+    /// Check how a headline shows in search results (`POST /ai/research/headline`)
+    pub async fn headline(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("research.headline", input).await
+    }
+
+    /// Research a topic's keywords, questions and hashtags (`POST /ai/research/topic`)
+    pub async fn topic(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("research.topic", input).await
     }
 }
 
@@ -1693,6 +3998,21 @@ impl SetTemplates<'_> {
     /// Store or replace the starting content of a channel set (`POST /sets/templates`)
     pub async fn save(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("setTemplates.save", input).await
+    }
+}
+
+/// Operations of `settings`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Settings<'a>(&'a Client);
+
+impl Settings<'_> {
+    /// Get the workspace's scheduling settings (`GET /settings`)
+    pub async fn get(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("settings.get", input).await
+    }
+
+    /// Change the workspace's scheduling settings (`PATCH /settings`)
+    pub async fn update(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("settings.update", input).await
     }
 }
 
@@ -1761,6 +4081,26 @@ impl Snippets<'_> {
     }
 }
 
+/// Operations of `stock`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Stock<'a>(&'a Client);
+
+impl Stock<'_> {
+    /// Import a stock result into the library (`POST /media/stock`)
+    pub async fn attach(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("stock.attach", input).await
+    }
+
+    /// Search stock media (`GET /media/stock`)
+    pub async fn search(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("stock.search", input).await
+    }
+
+    /// List stock media sources (`GET /media/stock/sources`)
+    pub async fn sources(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("stock.sources", input).await
+    }
+}
+
 /// Operations of `tags`. Each takes the flat input (path, query and body fields together); pass `()` for none.
 pub struct Tags<'a>(&'a Client);
 
@@ -1809,15 +4149,60 @@ impl Tasks<'_> {
     pub async fn update(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("tasks.update", input).await
     }
+
+    /// What is waiting for the caller (`GET /posts/waiting`)
+    pub async fn waiting(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("tasks.waiting", input).await
+    }
+}
+
+/// Operations of `ugc`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Ugc<'a>(&'a Client);
+
+impl Ugc<'_> {
+    /// Find public Instagram posts to reuse (`GET /media/ugc`)
+    pub async fn find(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("ugc.find", input).await
+    }
+
+    /// Save a public post's media to the library (`POST /media/ugc`)
+    pub async fn save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("ugc.save", input).await
+    }
 }
 
 /// Operations of `usage`. Each takes the flat input (path, query and body fields together); pass `()` for none.
 pub struct Usage<'a>(&'a Client);
 
 impl Usage<'_> {
+    /// The workspace's X credits balance and what one X post costs (`GET /usage/credits`)
+    pub async fn credits(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("usage.credits", input).await
+    }
+
     /// The workspace's plan and what it has used of each limit (`GET /usage`)
     pub async fn get(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("usage.get", input).await
+    }
+}
+
+/// Operations of `views`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct Views<'a>(&'a Client);
+
+impl Views<'_> {
+    /// List saved views (`GET /posts/views`)
+    pub async fn list(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("views.list", input).await
+    }
+
+    /// Delete a saved view (`DELETE /posts/views/{id}`)
+    pub async fn remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("views.remove", input).await
+    }
+
+    /// Create or update a saved view (`POST /posts/views`)
+    pub async fn save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("views.save", input).await
     }
 }
 
@@ -1830,9 +4215,24 @@ impl Watermarks<'_> {
         self.0.call("watermarks.apply", input).await
     }
 
+    /// Set which watermark a channel stamps automatically (`PUT /settings/watermarks/channels/{channelId}`)
+    pub async fn assign(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("watermarks.assign", input).await
+    }
+
     /// List the saved watermarks (`GET /media/watermarks`)
     pub async fn list(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("watermarks.list", input).await
+    }
+
+    /// Delete a watermark (`DELETE /settings/watermarks/{id}`)
+    pub async fn remove(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("watermarks.remove", input).await
+    }
+
+    /// Create or update a watermark (`POST /settings/watermarks`)
+    pub async fn save(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("watermarks.save", input).await
     }
 }
 
@@ -1883,5 +4283,25 @@ impl Webhooks<'_> {
     /// Change a webhook endpoint (`PATCH /webhooks/{id}`)
     pub async fn update(&self, input: impl Serialize) -> Result<Value> {
         self.0.call("webhooks.update", input).await
+    }
+}
+
+/// Operations of `workspaceDeletion`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct WorkspaceDeletion<'a>(&'a Client);
+
+impl WorkspaceDeletion<'_> {
+    /// Whether the workspace is scheduled for deletion (`GET /settings/deletion`)
+    pub async fn get(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("workspaceDeletion.get", input).await
+    }
+}
+
+/// Operations of `xCredits`. Each takes the flat input (path, query and body fields together); pass `()` for none.
+pub struct XCredits<'a>(&'a Client);
+
+impl XCredits<'_> {
+    /// X credits: balance, prices and the latest entries (`GET /usage/credits/entries`)
+    pub async fn status(&self, input: impl Serialize) -> Result<Value> {
+        self.0.call("xCredits.status", input).await
     }
 }
